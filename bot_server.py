@@ -19,6 +19,7 @@ Endpoints:
 import os
 import re
 import json
+import math
 import time
 import threading
 import subprocess
@@ -937,6 +938,26 @@ def _update_control(**kwargs):
     return cmd
 
 
+def _normalize_close_pct(pct):
+    """Normalize close percentage input to a safe 0.01-1.0 fraction.
+
+    The UI sends whole percentages (25/50/75/100), but API callers may send
+    fractions (0.25/0.5/0.75/1). Keep this endpoint-specific helper away from
+    trading strategy logic.
+    """
+    try:
+        pct_f = float(pct)
+    except (TypeError, ValueError):
+        raise ValueError("Invalid pct")
+    if not math.isfinite(pct_f) or pct_f <= 0:
+        raise ValueError("pct must be greater than 0")
+    if pct_f > 1:
+        pct_f = pct_f / 100.0
+    if pct_f <= 0 or pct_f > 1:
+        raise ValueError("pct must be between 0.01 and 1.0, or 1 and 100")
+    return max(0.01, min(1.0, pct_f))
+
+
 def _close_binance_positions(symbols=None, pct=1.0):
     """Market-close Binance futures positions now. pct=1.0 closes full size, 0.25 closes 25%."""
     global binance_client
@@ -962,11 +983,7 @@ def _close_binance_positions(symbols=None, pct=1.0):
                 side = "SELL" if amt > 0 else "BUY"
                 pos_side = "LONG" if amt > 0 else "SHORT"
                 full_qty = abs(amt)
-                try:
-                    pct_f = float(pct or 1.0)
-                except Exception:
-                    pct_f = 1.0
-                pct_f = max(0.01, min(1.0, pct_f))
+                pct_f = _normalize_close_pct(pct)
                 qty = full_qty if pct_f >= 0.999 else full_qty * pct_f
                 # Cancel stop/TP orders only when closing the full position.
                 # For partial closes, leave protective orders intact and let the bot resync next cycle.
@@ -1593,11 +1610,33 @@ def control_close_symbols():
 def control_close_symbol_pct():
     data = request.get_json(silent=True) or {}
     sym = (data.get("symbol") or "").upper().strip()
-    pct = data.get("pct", 1.0)
+    pct_raw = data.get("pct", 1.0)
     if not sym:
         return jsonify({"ok": False, "error": "Missing symbol"}), 400
+    try:
+        pct = _normalize_close_pct(pct_raw)
+    except ValueError as e:
+        return jsonify({"ok": False, "error": str(e)}), 400
+
     result = _close_binance_positions([sym], pct=pct)
-    return jsonify({"ok": bool(result.get("ok")), "symbol": sym, "pct": pct, "binance": result})
+    pct_percent = int(round(pct * 100))
+    if not result.get("ok"):
+        error = result.get("error") or "; ".join(
+            str(item.get("error", "Unknown error")) for item in result.get("errors", [])
+        ) or "Close request failed"
+        return jsonify({"ok": False, "error": error, "symbol": sym, "pct": pct_percent, "binance": result}), 502
+
+    closed = result.get("closed") or []
+    if not closed:
+        return jsonify({"ok": False, "error": f"No open Binance position found for {sym}", "symbol": sym, "pct": pct_percent}), 404
+
+    return jsonify({
+        "ok": True,
+        "message": f"Close requested for {sym}: {pct_percent}%",
+        "symbol": sym,
+        "pct": pct_percent,
+        "binance": result,
+    })
 
 
 @app.route("/control/close_group", methods=["POST"])
