@@ -1,5 +1,5 @@
 ('C:\\Users\\Sasa '
- 'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\build\\APEX_v3\\APEX_v3.pkg',
+ 'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\build\\APEX_v3\\APEX_v3.pkg',
  {'BINARY': True,
   'DATA': True,
   'EXECUTABLE': True,
@@ -12,27 +12,27 @@
  [('pyi-contents-directory _internal', '', 'OPTION'),
   ('PYZ-00.pyz',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\build\\APEX_v3\\PYZ-00.pyz',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\build\\APEX_v3\\PYZ-00.pyz',
    'PYZ'),
   ('struct',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\build\\APEX_v3\\localpycs\\struct.pyc',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\build\\APEX_v3\\localpycs\\struct.pyc',
    'PYMODULE'),
   ('pyimod01_archive',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\build\\APEX_v3\\localpycs\\pyimod01_archive.pyc',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\build\\APEX_v3\\localpycs\\pyimod01_archive.pyc',
    'PYMODULE'),
   ('pyimod02_importers',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\build\\APEX_v3\\localpycs\\pyimod02_importers.pyc',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\build\\APEX_v3\\localpycs\\pyimod02_importers.pyc',
    'PYMODULE'),
   ('pyimod03_ctypes',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\build\\APEX_v3\\localpycs\\pyimod03_ctypes.pyc',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\build\\APEX_v3\\localpycs\\pyimod03_ctypes.pyc',
    'PYMODULE'),
   ('pyimod04_pywin32',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\build\\APEX_v3\\localpycs\\pyimod04_pywin32.pyc',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\build\\APEX_v3\\localpycs\\pyimod04_pywin32.pyc',
    'PYMODULE'),
   ('pyiboot01_bootstrap',
    'C:\\Users\\Sasa '
@@ -44,7 +44,7 @@
    'PYSOURCE'),
   ('apex_server_launcher',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\apex_server_launcher.py',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\apex_server_launcher.py',
    'PYSOURCE')],
  'python311.dll',
  True,

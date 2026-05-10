@@ -1,12 +1,12 @@
 {
   "bot_status": "RUNNING",
-  "updated_at": "2026-05-10T14:10:42.496049+00:00",
+  "updated_at": "2026-05-10T17:01:41.344436+00:00",
   "safe_stop": false,
   "config_error": null,
   "symbols_count": 2,
   "market_bias_mode": "manual",
   "market_bias_pct": 30,
   "position_mode": "ONE_WAY",
-  "config_mtime": 1778421610.910122,
-  "open_positions": 1
+  "config_mtime": 1778432386.3500693,
+  "open_positions": 0
 }

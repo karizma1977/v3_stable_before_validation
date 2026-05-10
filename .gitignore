@@ -1,0 +1,14 @@
+.env
+dist/
+build/
+__pycache__/
+*.pyc
+logs/
+process_logs/
+runtime/
+state/
+archived_logs/
+backtest_results/
+*.log
+*.pid
+control_command.json

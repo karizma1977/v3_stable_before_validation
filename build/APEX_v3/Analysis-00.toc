@@ -1,7 +1,7 @@
 (['C:\\Users\\Sasa '
-  'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\apex_server_launcher.py'],
+  'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\apex_server_launcher.py'],
  ['C:\\Users\\Sasa '
-  'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC'],
+  'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH'],
  [],
  [('C:\\Users\\Sasa '
    'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\numpy\\_pyinstaller',
@@ -21,83 +21,83 @@
  [],
  [('APEX_HELP_GUIDE.html',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\APEX_HELP_GUIDE.html',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\APEX_HELP_GUIDE.html',
    'DATA'),
   ('APEX_MOVE_TO_ANOTHER_PC.html',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\APEX_MOVE_TO_ANOTHER_PC.html',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\APEX_MOVE_TO_ANOTHER_PC.html',
    'DATA'),
   ('APEX_v3_CLEANUP_NOTES.md',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\APEX_v3_CLEANUP_NOTES.md',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\APEX_v3_CLEANUP_NOTES.md',
    'DATA'),
   ('GITHUB_RELEASE_CHECKLIST.md',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\GITHUB_RELEASE_CHECKLIST.md',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\GITHUB_RELEASE_CHECKLIST.md',
    'DATA'),
   ('README.md',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\README.md',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\README.md',
    'DATA'),
   ('README_V3.md',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\README_V3.md',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\README_V3.md',
    'DATA'),
   ('apex_backtester_manager_v3.py',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\apex_backtester_manager_v3.py',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\apex_backtester_manager_v3.py',
    'DATA'),
   ('apex_order_guard.py',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\apex_order_guard.py',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\apex_order_guard.py',
    'DATA'),
   ('apex_position_manager_v3.py',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\apex_position_manager_v3.py',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\apex_position_manager_v3.py',
    'DATA'),
   ('apex_server_launcher.py',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\apex_server_launcher.py',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\apex_server_launcher.py',
    'DATA'),
   ('apex_trading_engine_v8.py',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\apex_trading_engine_v8.py',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\apex_trading_engine_v8.py',
    'DATA'),
   ('apex_web_terminal.html',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\apex_web_terminal.html',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\apex_web_terminal.html',
    'DATA'),
   ('backtester.py',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\backtester.py',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\backtester.py',
    'DATA'),
   ('bot_control.html',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\bot_control.html',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\bot_control.html',
    'DATA'),
   ('bot_control_panel.html',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\bot_control_panel.html',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\bot_control_panel.html',
    'DATA'),
   ('bot_server.py',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\bot_server.py',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\bot_server.py',
    'DATA'),
   ('config_override.example.json',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\config_override.example.json',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\config_override.example.json',
    'DATA'),
   ('dashboard_monitor.html',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\dashboard_monitor.html',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\dashboard_monitor.html',
    'DATA'),
   ('requirements.txt',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\requirements.txt',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\requirements.txt',
    'DATA'),
   ('runtime_paths.py',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\runtime_paths.py',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\runtime_paths.py',
    'DATA')],
  '3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit '
  '(AMD64)]',
@@ -107,7 +107,7 @@
    'PYSOURCE'),
   ('apex_server_launcher',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\apex_server_launcher.py',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\apex_server_launcher.py',
    'PYSOURCE')],
  [('zipfile',
    'C:\\Users\\Sasa '
@@ -585,89 +585,137 @@
  [],
  [('APEX_HELP_GUIDE.html',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\APEX_HELP_GUIDE.html',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\APEX_HELP_GUIDE.html',
    'DATA'),
   ('APEX_MOVE_TO_ANOTHER_PC.html',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\APEX_MOVE_TO_ANOTHER_PC.html',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\APEX_MOVE_TO_ANOTHER_PC.html',
    'DATA'),
   ('APEX_v3_CLEANUP_NOTES.md',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\APEX_v3_CLEANUP_NOTES.md',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\APEX_v3_CLEANUP_NOTES.md',
    'DATA'),
   ('GITHUB_RELEASE_CHECKLIST.md',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\GITHUB_RELEASE_CHECKLIST.md',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\GITHUB_RELEASE_CHECKLIST.md',
    'DATA'),
   ('README.md',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\README.md',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\README.md',
    'DATA'),
   ('README_V3.md',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\README_V3.md',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\README_V3.md',
    'DATA'),
   ('apex_backtester_manager_v3.py',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\apex_backtester_manager_v3.py',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\apex_backtester_manager_v3.py',
    'DATA'),
   ('apex_order_guard.py',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\apex_order_guard.py',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\apex_order_guard.py',
    'DATA'),
   ('apex_position_manager_v3.py',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\apex_position_manager_v3.py',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\apex_position_manager_v3.py',
    'DATA'),
   ('apex_server_launcher.py',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\apex_server_launcher.py',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\apex_server_launcher.py',
    'DATA'),
   ('apex_trading_engine_v8.py',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\apex_trading_engine_v8.py',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\apex_trading_engine_v8.py',
    'DATA'),
   ('apex_web_terminal.html',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\apex_web_terminal.html',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\apex_web_terminal.html',
    'DATA'),
   ('backtester.py',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\backtester.py',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\backtester.py',
    'DATA'),
   ('bot_control.html',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\bot_control.html',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\bot_control.html',
    'DATA'),
   ('bot_control_panel.html',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\bot_control_panel.html',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\bot_control_panel.html',
    'DATA'),
   ('bot_server.py',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\bot_server.py',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\bot_server.py',
    'DATA'),
   ('config_override.example.json',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\config_override.example.json',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\config_override.example.json',
    'DATA'),
   ('dashboard_monitor.html',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\dashboard_monitor.html',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\dashboard_monitor.html',
    'DATA'),
   ('requirements.txt',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\requirements.txt',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\requirements.txt',
    'DATA'),
   ('runtime_paths.py',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\runtime_paths.py',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\runtime_paths.py',
    'DATA'),
   ('base_library.zip',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX22_STATUS_INSTANCE_SYNC\\build\\APEX_v3\\base_library.zip',
+   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX24_STREAM_HEALTH\\build\\APEX_v3\\base_library.zip',
    'DATA')],
- [('encodings.zlib_codec',
+ [('stat',
+   'C:\\Users\\Sasa '
+   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\stat.py',
+   'PYMODULE'),
+  ('re._parser',
+   'C:\\Users\\Sasa '
+   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\re\\_parser.py',
+   'PYMODULE'),
+  ('re._constants',
+   'C:\\Users\\Sasa '
+   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\re\\_constants.py',
+   'PYMODULE'),
+  ('re._compiler',
+   'C:\\Users\\Sasa '
+   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\re\\_compiler.py',
+   'PYMODULE'),
+  ('re._casefix',
+   'C:\\Users\\Sasa '
+   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\re\\_casefix.py',
+   'PYMODULE'),
+  ('re',
+   'C:\\Users\\Sasa '
+   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\re\\__init__.py',
+   'PYMODULE'),
+  ('copyreg',
+   'C:\\Users\\Sasa '
+   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\copyreg.py',
+   'PYMODULE'),
+  ('ntpath',
+   'C:\\Users\\Sasa '
+   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\ntpath.py',
+   'PYMODULE'),
+  ('heapq',
+   'C:\\Users\\Sasa '
+   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\heapq.py',
+   'PYMODULE'),
+  ('traceback',
+   'C:\\Users\\Sasa '
+   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\traceback.py',
+   'PYMODULE'),
+  ('collections.abc',
+   'C:\\Users\\Sasa '
+   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\collections\\abc.py',
+   'PYMODULE'),
+  ('collections',
+   'C:\\Users\\Sasa '
+   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\collections\\__init__.py',
+   'PYMODULE'),
+  ('encodings.zlib_codec',
    'C:\\Users\\Sasa '
    'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\encodings\\zlib_codec.py',
    'PYMODULE'),
@@ -1155,133 +1203,85 @@
    'C:\\Users\\Sasa '
    'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\encodings\\__init__.py',
    'PYMODULE'),
-  ('abc',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\abc.py',
-   'PYMODULE'),
-  ('reprlib',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\reprlib.py',
-   'PYMODULE'),
-  ('traceback',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\traceback.py',
-   'PYMODULE'),
-  ('heapq',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\heapq.py',
-   'PYMODULE'),
-  ('re._parser',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\re\\_parser.py',
-   'PYMODULE'),
-  ('re._constants',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\re\\_constants.py',
-   'PYMODULE'),
-  ('re._compiler',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\re\\_compiler.py',
-   'PYMODULE'),
-  ('re._casefix',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\re\\_casefix.py',
-   'PYMODULE'),
-  ('re',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\re\\__init__.py',
-   'PYMODULE'),
-  ('codecs',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\codecs.py',
-   'PYMODULE'),
-  ('sre_constants',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\sre_constants.py',
-   'PYMODULE'),
   ('enum',
    'C:\\Users\\Sasa '
    'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\enum.py',
-   'PYMODULE'),
-  ('stat',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\stat.py',
-   'PYMODULE'),
-  ('functools',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\functools.py',
-   'PYMODULE'),
-  ('linecache',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\linecache.py',
-   'PYMODULE'),
-  ('genericpath',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\genericpath.py',
-   'PYMODULE'),
-  ('keyword',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\keyword.py',
-   'PYMODULE'),
-  ('sre_parse',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\sre_parse.py',
-   'PYMODULE'),
-  ('weakref',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\weakref.py',
-   'PYMODULE'),
-  ('ntpath',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\ntpath.py',
    'PYMODULE'),
   ('posixpath',
    'C:\\Users\\Sasa '
    'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\posixpath.py',
    'PYMODULE'),
-  ('collections.abc',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\collections\\abc.py',
-   'PYMODULE'),
-  ('collections',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\collections\\__init__.py',
-   'PYMODULE'),
-  ('types',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\types.py',
-   'PYMODULE'),
-  ('warnings',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\warnings.py',
-   'PYMODULE'),
-  ('io',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\io.py',
-   'PYMODULE'),
-  ('copyreg',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\copyreg.py',
-   'PYMODULE'),
-  ('_collections_abc',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\_collections_abc.py',
-   'PYMODULE'),
   ('locale',
    'C:\\Users\\Sasa '
    'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\locale.py',
    'PYMODULE'),
-  ('sre_compile',
+  ('genericpath',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\sre_compile.py',
+   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\genericpath.py',
+   'PYMODULE'),
+  ('linecache',
+   'C:\\Users\\Sasa '
+   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\linecache.py',
+   'PYMODULE'),
+  ('abc',
+   'C:\\Users\\Sasa '
+   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\abc.py',
+   'PYMODULE'),
+  ('codecs',
+   'C:\\Users\\Sasa '
+   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\codecs.py',
+   'PYMODULE'),
+  ('functools',
+   'C:\\Users\\Sasa '
+   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\functools.py',
    'PYMODULE'),
   ('_weakrefset',
    'C:\\Users\\Sasa '
    'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\_weakrefset.py',
    'PYMODULE'),
+  ('types',
+   'C:\\Users\\Sasa '
+   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\types.py',
+   'PYMODULE'),
+  ('_collections_abc',
+   'C:\\Users\\Sasa '
+   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\_collections_abc.py',
+   'PYMODULE'),
+  ('keyword',
+   'C:\\Users\\Sasa '
+   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\keyword.py',
+   'PYMODULE'),
+  ('reprlib',
+   'C:\\Users\\Sasa '
+   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\reprlib.py',
+   'PYMODULE'),
+  ('weakref',
+   'C:\\Users\\Sasa '
+   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\weakref.py',
+   'PYMODULE'),
+  ('sre_constants',
+   'C:\\Users\\Sasa '
+   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\sre_constants.py',
+   'PYMODULE'),
   ('operator',
    'C:\\Users\\Sasa '
    'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\operator.py',
+   'PYMODULE'),
+  ('sre_parse',
+   'C:\\Users\\Sasa '
+   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\sre_parse.py',
+   'PYMODULE'),
+  ('warnings',
+   'C:\\Users\\Sasa '
+   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\warnings.py',
+   'PYMODULE'),
+  ('sre_compile',
+   'C:\\Users\\Sasa '
+   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\sre_compile.py',
+   'PYMODULE'),
+  ('io',
+   'C:\\Users\\Sasa '
+   'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\io.py',
    'PYMODULE'),
   ('os',
    'C:\\Users\\Sasa '
