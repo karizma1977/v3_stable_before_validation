@@ -2039,6 +2039,12 @@ def status():
     cfg = _parse_cfg()
     runtime = _read_runtime_status()
     data["cfg"] = cfg
+    
+    # Public Telegram status for Web Terminal badge.
+    # Do NOT expose telegram_token or telegram_chat_id.
+    data["cfg"]["telegram_enabled"] = bool(cfg_file.get("telegram_enabled", False)) if isinstance(cfg_file, dict) else False
+    data["telegram_enabled"] = data["cfg"]["telegram_enabled"]
+    
     data["runtime"] = runtime
     data["bot_status"] = runtime.get("bot_status", "STOPPED")
     try:

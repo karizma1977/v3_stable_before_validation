@@ -15,6 +15,7 @@ datas = [
     ('apex_position_manager_v3.py', '.'),
     ('runtime_paths.py', '.'),
     ('apex_web_terminal.html', '.'),
+    ('script.js', '.'),
     ('dashboard_monitor.html', '.'),
     ('bot_control.html', '.'),
     ('bot_control_panel.html', '.'),
