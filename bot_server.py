@@ -35,7 +35,7 @@ from runtime_paths import (
     CONFIG_BACKUP_DIR, PROCESS_LOG_DIR, server_port,
 )
 
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, jsonify, request, send_from_directory, Response
 from flask_cors import CORS
 from apex_order_guard import cleanup_protective_orders, calc_tp_sl_usd_for_position
 
@@ -1188,6 +1188,20 @@ def _current_bot_pid():
     return None
 
 
+def _bot_process_truth():
+    """Return process truth for this terminal's own trading engine only."""
+    pid = _current_bot_pid()
+    pids = _find_engine_pids()
+    running = bool(pid and _pid_running(pid))
+    return {
+        'bot_pid': pid,
+        'bot_pid_running': running,
+        'engine_pids': pids,
+        'bot_running': running,
+        'engine_running': running,
+    }
+
+
 def _tail_file(path: Path, max_chars: int = 5000) -> str:
     try:
         if not path.exists():
@@ -1285,17 +1299,64 @@ def terminal_stop_bot():
 
 @app.route('/terminal/control/process_state')
 def terminal_process_state():
-    pid = _current_bot_pid()
-    pids = _find_engine_pids()
+    truth = _bot_process_truth()
     return jsonify({
         'ok': True,
-        'bot_pid': pid,
-        'bot_pid_running': _pid_running(pid) if pid else False,
-        'engine_pids': pids,
+        **truth,
         'pid_file': str(BOT_PID_FILE),
         'engine_file': str(ENGINE_FILE),
         'base_dir': str(BASE_DIR),
     })
+
+
+
+@app.route('/terminal/shutdown', methods=['POST'])
+def terminal_shutdown():
+    """Safely close this Web Terminal server without touching unrelated processes.
+
+    The server refuses to exit while this APEX engine is running unless the
+    request explicitly includes force=true. Even when forced, it only exits the
+    current Flask server process and never scans/kills unrelated python.exe
+    processes.
+    """
+    body = request.get_json(silent=True) or {}
+    force = bool(body.get('force') or request.args.get('force') in ('1', 'true', 'yes'))
+    truth = _bot_process_truth()
+    if truth.get('bot_running') and not force:
+        return jsonify({
+            'ok': False,
+            'error': 'Bot is still running. Stop bot first or use Safe Stop.',
+            **truth,
+        }), 409
+
+    _append_process_log('server_process.log', f"[WEB] Terminal shutdown requested force={force} bot_running={truth.get('bot_running')}")
+
+    shutdown_func = request.environ.get('werkzeug.server.shutdown')
+
+    def _exit_server():
+        try:
+            if shutdown_func:
+                shutdown_func()
+                return
+        except Exception:
+            pass
+        time.sleep(0.25)
+        os._exit(0)
+
+    threading.Timer(0.25, _exit_server).start()
+    return jsonify({
+        'ok': True,
+        'message': 'Terminal closed. You may close this tab.',
+        **truth,
+    })
+
+
+@app.route('/terminal/close_notice', methods=['POST'])
+def terminal_close_notice():
+    truth = _bot_process_truth()
+    if not truth.get('bot_running'):
+        _append_process_log('server_process.log', '[WEB] Browser tab closed while bot stopped')
+    return jsonify({'ok': True, **truth})
 
 
 
@@ -1358,8 +1419,8 @@ def terminal_stream():
             try:
                 payload = {
                     'ts': datetime.now().isoformat(timespec='seconds'),
-                    'status': _read_runtime_status(),
-                    'config': _load_config_safe(),
+                    'status': {**_read_runtime_status(), **_bot_process_truth()},
+                    'config': _public_config(_load_config_safe()),
                 }
                 yield 'event: status\n'
                 yield 'data: ' + json.dumps(payload, default=str) + '\n\n'
@@ -1647,6 +1708,23 @@ def _deep_merge_config(base, updates):
     return merged
 
 
+
+
+def _public_config(cfg):
+    """Return config data safe for dashboard responses (no secrets/tokens/chat IDs)."""
+    sensitive_parts = ('secret', 'token', 'api_key', 'apikey', 'chat_id', 'chatid', 'password', 'private_key')
+    if isinstance(cfg, dict):
+        public = {}
+        for key, val in cfg.items():
+            key_l = str(key).lower()
+            if any(part in key_l for part in sensitive_parts):
+                continue
+            public[key] = _public_config(val)
+        return public
+    if isinstance(cfg, list):
+        return [_public_config(x) for x in cfg]
+    return cfg
+
 def _load_config_safe():
     """Read config_override.json with trailing-comma recovery."""
     return _read_json(CONFIG_FILE, {})
@@ -1687,7 +1765,7 @@ def config_endpoint():
     if request.method == "GET":
         try:
             cfg = _load_config_safe()
-            return jsonify({"ok": True, "config": cfg})
+            return jsonify({"ok": True, "config": _public_config(cfg)})
         except Exception as e:
             return jsonify({"ok": False, "error": str(e), "config": {}}), 500
 
@@ -1700,7 +1778,7 @@ def config_endpoint():
             "path": str(CONFIG_FILE.absolute()),
             "backup": backup,
             "preserved_keys": preserved,
-            "config": merged,
+            "config": _public_config(merged),
         })
     except Exception as e:
         return jsonify({"ok": False, "error": str(e)}), 500
@@ -1718,7 +1796,7 @@ def write_config():
             "path": str(CONFIG_FILE.absolute()),
             "backup": backup,
             "preserved_keys": preserved,
-            "config": merged,
+            "config": _public_config(merged),
         })
     except Exception as e:
         return jsonify({"ok": False, "error": str(e)}), 500
@@ -2042,15 +2120,11 @@ def status():
     data["runtime"] = runtime
     data["bot_status"] = runtime.get("bot_status", "STOPPED")
     try:
-        bot_pid = _current_bot_pid()
-        data["bot_pid"] = bot_pid
-        data["bot_pid_running"] = _pid_running(bot_pid) if bot_pid else False
-        data["engine_pids"] = _find_engine_pids()
+        truth = _bot_process_truth()
+        data.update(truth)
         # Prefer actual process truth for Web Terminal START/STOP state.
-        if data["bot_pid_running"]:
+        if truth["bot_running"]:
             data["bot_status"] = "RUNNING"
-            data["bot_running"] = True
-            data["engine_running"] = True
         elif str(data.get("bot_status","")).upper() not in ("SAFE_STOP", "CONFIG_ERROR"):
             data["bot_status"] = "STOPPED"
             data["bot_running"] = False
