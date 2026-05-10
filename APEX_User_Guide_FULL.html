@@ -1,0 +1,39 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>APEX Full User Guide</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;background:#08111f;color:#eaf2ff;margin:0;padding:32px;line-height:1.55}
+h1,h2{color:#77e6a3} h3{color:#8fd3ff}
+.card{background:#101c2f;border:1px solid #263a59;border-radius:14px;padding:18px;margin:16px 0}
+code,pre{background:#07101d;color:#d6f5ff;border-radius:8px;padding:3px 6px}
+pre{padding:14px;overflow:auto}.warn{border-left:5px solid #ffcc66}.good{border-left:5px solid #77e6a3}
+</style></head><body>
+<h1>APEX Full User Guide</h1>
+<div class="card good"><h2>1. What APEX needs</h2><ul><li>Windows 10/11</li><li>Python 3.11 recommended</li><li>Binance Futures account/API key</li><li>Telegram bot token/chat ID if alerts are enabled</li></ul></div>
+<div class="card"><h2>2. Required files</h2><pre>apex_launcher.py
+apex_trading_engine_v8.py
+bot_server.py
+bot_control_panel.html
+backtester.py
+config_override.json
+requirements.txt
+build_exe.bat</pre></div>
+<div class="card"><h2>3. Install Python packages</h2><pre>python --version
+pip install flask pandas numpy requests python-binance ta matplotlib</pre></div>
+<div class="card warn"><h2>4. Transfer bot to another computer</h2><ol><li>Copy the whole Trading_bot folder to the new computer.</li><li>Install Python 3.11.</li><li>Run pip install requirements.</li><li>Check config_override.json.</li><li>Restore Binance API and Telegram settings.</li><li>Start server, then start bot.</li></ol><p><b>Never share config files containing real API keys.</b></p></div>
+<div class="card"><h2>5. Safe start checklist</h2><pre>1. Binance mode correct: isolated margin, desired hedge/one-way mode
+2. No unwanted old open orders
+3. config_override.json valid JSON
+4. server starts
+5. dashboard says SERVER ONLINE
+6. start bot
+7. dashboard says BOT RUNNING
+8. Telegram heartbeat arrives within configured interval</pre></div>
+<div class="card"><h2>6. Telegram reports</h2><p>APEX can send open/close/error alerts and hourly portfolio heartbeat.</p><pre>"telegram_enabled": true,
+"telegram_heartbeat_hrs": 1,
+"telegram_portfolio_heartbeat_hrs": 1,
+"telegram_on_open": true,
+"telegram_on_close": true,
+"telegram_on_error": true</pre></div>
+<div class="card"><h2>7. Important controls</h2><ul><li><b>STOP BOT ONLY</b>: stops bot process, does not close exchange positions.</li><li><b>SAFE STOP</b>: stops opening new trades and exits after positions are flat.</li><li><b>MARKET CLOSE SELECTED</b>: closes selected tokens on Binance.</li><li><b>EMERGENCY CLOSE ALL</b>: closes all positions on Binance.</li><li><b>24h Trading ON</b>: ignores trading windows.</li><li><b>24h Trading OFF</b>: uses trading windows.</li></ul></div>
+<div class="card"><h2>8. Troubleshooting</h2><h3>Bot stopped overnight</h3><p>Check launcher_runtime.log, bot_runtime_status.json, Windows sleep settings, and Event Viewer.</p><h3>Position side error -4061</h3><p>Binance position mode and bot order mode are not aligned. Do not change hedge/one-way while positions or open orders exist.</p><h3>Many conditional orders</h3><p>Cancel old reduce-only SL/TP orders once manually, then run the order-management dedupe patch.</p></div>
+</body></html>

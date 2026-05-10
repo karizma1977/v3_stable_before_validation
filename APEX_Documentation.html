@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX Trading Engine — Complete Documentation</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: #0d1117;
+    color: #e6edf3;
+    font-family: 'Segoe UI', system-ui, sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    padding: 0;
+  }
+  .cover {
+    background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #0d1117 100%);
+    border-bottom: 2px solid #00d4ff;
+    padding: 60px 40px;
+    text-align: center;
+  }
+  .cover h1 {
+    font-size: 52px;
+    font-weight: 800;
+    color: #00d4ff;
+    letter-spacing: 8px;
+    font-family: 'Consolas', monospace;
+  }
+  .cover .subtitle {
+    font-size: 16px;
+    color: #8b949e;
+    margin-top: 10px;
+    letter-spacing: 3px;
+    font-family: 'Consolas', monospace;
+  }
+  .cover .meta {
+    margin-top: 30px;
+    font-size: 13px;
+    color: #484f58;
+    font-family: 'Consolas', monospace;
+  }
+  .cover .badge {
+    display: inline-block;
+    margin: 6px 4px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-family: 'Consolas', monospace;
+  }
+  .badge-green { background: #1a3a1a; color: #3fb950; border: 1px solid #3fb950; }
+  .badge-blue  { background: #0d2233; color: #00d4ff; border: 1px solid #00d4ff; }
+  .badge-amber { background: #2a1f00; color: #d29922; border: 1px solid #d29922; }
+
+  .container { max-width: 960px; margin: 0 auto; padding: 40px 30px; }
+
+  h2 {
+    font-size: 26px;
+    color: #00d4ff;
+    font-family: 'Consolas', monospace;
+    border-bottom: 1px solid #21262d;
+    padding-bottom: 10px;
+    margin: 50px 0 24px 0;
+    letter-spacing: 2px;
+  }
+  h2::before { content: "// "; color: #484f58; }
+
+  h3 {
+    font-size: 17px;
+    color: #e6edf3;
+    font-weight: 700;
+    margin: 28px 0 12px 0;
+  }
+  h3::before { content: "▸ "; color: #00d4ff; }
+
+  p { margin-bottom: 14px; color: #c9d1d9; }
+
+  code {
+    background: #161b22;
+    color: #79c0ff;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-family: 'Consolas', monospace;
+    font-size: 13px;
+    border: 1px solid #21262d;
+  }
+
+  pre {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-left: 3px solid #00d4ff;
+    border-radius: 6px;
+    padding: 18px 20px;
+    overflow-x: auto;
+    font-family: 'Consolas', monospace;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 14px 0 20px 0;
+  }
+  pre .cmd  { color: #79c0ff; }
+  pre .cmt  { color: #484f58; }
+  pre .ok   { color: #3fb950; }
+  pre .warn { color: #d29922; }
+  pre .val  { color: #ffa657; }
+
+  .step-box {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 16px 0;
+    counter-increment: step;
+    position: relative;
+  }
+  .step-num {
+    position: absolute;
+    top: -12px;
+    left: 16px;
+    background: #00d4ff;
+    color: #0d1117;
+    font-family: 'Consolas', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 10px;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0 24px 0;
+    font-size: 13px;
+  }
+  th {
+    background: #161b22;
+    color: #00d4ff;
+    font-family: 'Consolas', monospace;
+    padding: 10px 14px;
+    text-align: left;
+    border: 1px solid #30363d;
+  }
+  td {
+    padding: 9px 14px;
+    border: 1px solid #21262d;
+    color: #c9d1d9;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: #0d1117; }
+  tr:nth-child(odd) td  { background: #161b22; }
+
+  .file-card {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 16px 20px;
+    margin: 10px 0;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .file-icon { font-size: 24px; flex-shrink: 0; }
+  .file-name { font-family: 'Consolas', monospace; color: #00d4ff; font-size: 14px; }
+  .file-desc { color: #8b949e; font-size: 13px; margin-top: 4px; }
+
+  .warn-box {
+    background: #2a1f00;
+    border: 1px solid #d29922;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    color: #d29922;
+    font-size: 13px;
+  }
+  .info-box {
+    background: #0d2233;
+    border: 1px solid #00d4ff;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    color: #79c0ff;
+    font-size: 13px;
+  }
+  .success-box {
+    background: #0d2a0d;
+    border: 1px solid #3fb950;
+    border-radius: 6px;
+    padding: 14px 18px;
+    margin: 14px 0;
+    color: #3fb950;
+    font-size: 13px;
+  }
+
+  .toc {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 8px;
+    padding: 24px 28px;
+    margin: 30px 0;
+  }
+  .toc h3 { color: #00d4ff; margin-bottom: 14px; }
+  .toc h3::before { content: ""; }
+  .toc ol { padding-left: 20px; }
+  .toc li { margin: 6px 0; }
+  .toc a { color: #8b949e; text-decoration: none; }
+  .toc a:hover { color: #00d4ff; }
+
+  .checklist li {
+    list-style: none;
+    padding: 4px 0;
+    font-family: 'Consolas', monospace;
+    font-size: 13px;
+  }
+  .checklist li::before { content: "☐  "; color: #484f58; }
+  .checklist li.done::before { content: "✓  "; color: #3fb950; }
+
+  .strategy-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin: 16px 0;
+  }
+  .strategy-card {
+    background: #161b22;
+    border: 1px solid #30363d;
+    border-radius: 6px;
+    padding: 14px 16px;
+  }
+  .strategy-card h4 {
+    color: #00d4ff;
+    font-family: 'Consolas', monospace;
+    font-size: 12px;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .strategy-card ul {
+    list-style: none;
+    padding: 0;
+    font-size: 12px;
+    color: #8b949e;
+  }
+  .strategy-card ul li::before { content: "• "; color: #00d4ff; }
+
+  .section-divider {
+    border: none;
+    border-top: 1px solid #21262d;
+    margin: 50px 0;
+  }
+
+  @media (max-width: 600px) {
+    .strategy-grid { grid-template-columns: 1fr; }
+    .cover h1 { font-size: 32px; }
+    h2 { font-size: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════ COVER -->
+<div class="cover">
+  <div style="font-family:Consolas;font-size:13px;color:#484f58;margin-bottom:20px;">⬡ ⬡ ⬡</div>
+  <h1>APEX</h1>
+  <div class="subtitle">TRADING ENGINE v8 — COMPLETE DOCUMENTATION</div>
+  <div style="margin-top:20px;">
+    <span class="badge badge-blue">Binance USDT-M Futures</span>
+    <span class="badge badge-green">Python 3.11</span>
+    <span class="badge badge-amber">15 Tokens</span>
+    <span class="badge badge-blue">Hot Reload Config</span>
+    <span class="badge badge-green">ATR Dynamic SL</span>
+    <span class="badge badge-amber">Bear Market Filter</span>
+  </div>
+  <div class="meta">
+    <div>Author: Sasa Gavrilovic — Belgrade, Serbia</div>
+    <div>Built: May 2026 &nbsp;|&nbsp; Version 8 &nbsp;|&nbsp; Testnet validated</div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- ═══════════════════════════════════════════════════════ TOC -->
+<div class="toc">
+  <h3>📋 TABLE OF CONTENTS</h3>
+  <ol>
+    <li><a href="#what-we-built">What We Built — Bot Description</a></li>
+    <li><a href="#strategy">Strategy Details</a></li>
+    <li><a href="#files">All Files — Download List</a></li>
+    <li><a href="#installation">Fresh Installation — Step by Step</a></li>
+    <li><a href="#first-run">First Run</a></li>
+    <li><a href="#live-trading">Going Live — Checklist</a></li>
+    <li><a href="#new-computer">Moving to a New Computer</a></li>
+    <li><a href="#daily-use">Daily Use Guide</a></li>
+    <li><a href="#config-reference">Config Reference</a></li>
+    <li><a href="#troubleshooting">Troubleshooting</a></li>
+    <li><a href="#future">Planned Improvements</a></li>
+  </ol>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ WHAT WE BUILT -->
+<h2 id="what-we-built">WHAT WE BUILT</h2>
+
+<p>APEX is a fully automated cryptocurrency futures trading bot built from scratch over several sessions. It trades Binance USDT-M perpetual futures contracts using a momentum and mean-reversion hybrid strategy powered by technical indicators.</p>
+
+<div class="strategy-grid">
+  <div class="strategy-card">
+    <h4>CORE ENGINE</h4>
+    <ul>
+      <li>Python 3.11 + python-binance</li>
+      <li>15-minute candle timeframe</li>
+      <li>1-hour bias confirmation</li>
+      <li>Hot-reload config (no restart)</li>
+      <li>Isolated margin, 2x leverage</li>
+    </ul>
+  </div>
+  <div class="strategy-card">
+    <h4>SIGNALS</h4>
+    <ul>
+      <li>RSI oversold/overbought entries</li>
+      <li>ADX momentum breakout entries</li>
+      <li>EMA9/EMA21/EMA200 trend filter</li>
+      <li>Volume confirmation filter</li>
+      <li>Both LONG and SHORT signals</li>
+    </ul>
+  </div>
+  <div class="strategy-card">
+    <h4>RISK MANAGEMENT</h4>
+    <ul>
+      <li>ATR-based dynamic stop loss</li>
+      <li>Fixed take profit (1.5%)</li>
+      <li>Trailing stop with HWM tracking</li>
+      <li>Bear market filter (BTC 200d EMA)</li>
+      <li>Per-token + global regime sizing</li>
+    </ul>
+  </div>
+  <div class="strategy-card">
+    <h4>INFRASTRUCTURE</h4>
+    <ul>
+      <li>Flask server for live data</li>
+      <li>Browser control panel</li>
+      <li>APEX Launcher desktop app</li>
+      <li>Profile save/load system</li>
+      <li>Live Binance API price feed</li>
+    </ul>
+  </div>
+</div>
+
+<h3>Token Basket (16 tokens)</h3>
+<table>
+  <tr><th>Token</th><th>Category</th><th>Reason included</th></tr>
+  <tr><td>BTCUSDT</td><td>Large cap</td><td>Market regime proxy, ADX reference</td></tr>
+  <tr><td>ETHUSDT</td><td>Large cap</td><td>Most liquid altcoin, clean signals</td></tr>
+  <tr><td>SOLUSDT</td><td>Layer 1</td><td>High beta, strong momentum moves</td></tr>
+  <tr><td>AVAXUSDT</td><td>Layer 1</td><td>Independent moves, good volatility</td></tr>
+  <tr><td>SUIUSDT</td><td>Layer 1</td><td>Strong ADX, fast momentum</td></tr>
+  <tr><td>POLUSDT</td><td>Layer 2</td><td>ETH ecosystem, clean trends</td></tr>
+  <tr><td>ZECUSDT</td><td>Privacy</td><td>Independent narrative, strong moves</td></tr>
+  <tr><td>ARBUSDT</td><td>Layer 2</td><td>Proven +45% move, real DeFi token</td></tr>
+  <tr><td>ETCUSDT</td><td>Proof of Work</td><td>Mining narrative, clean ADX signals</td></tr>
+  <tr><td>FETUSDT</td><td>AI</td><td>AI narrative, strong trend episodes</td></tr>
+  <tr><td>ADAUSDT</td><td>Layer 1</td><td>ETF filing Aug 2026, whale accumulation</td></tr>
+  <tr><td>1000LUNCUSDT</td><td>Speculative</td><td>Independent moves, high momentum</td></tr>
+  <tr><td>CRVUSDT</td><td>DeFi</td><td>Real revenue $37M/yr, clean trends</td></tr>
+  <tr><td>ORDIUSDT</td><td>Bitcoin BRC-20</td><td>Explosive moves, +164% single day</td></tr>
+  <tr><td>ETHFIUSDT</td><td>Liquid restaking</td><td>Real revenue, buybacks, 95% off ATH</td></tr>
+  <tr><td>BIOUSDT</td><td>DeSci/AI</td><td>AI+biotech narrative, high volume</td></tr>
+</table>
+
+<!-- ═══════════════════════════════════════════════════════ STRATEGY -->
+<h2 id="strategy">STRATEGY DETAILS</h2>
+
+<h3>Entry Logic</h3>
+<p>Two entry types fire independently:</p>
+<pre>
+<span class="cmt">-- TYPE 1: Mean Reversion --</span>
+<span class="ok">LONG entry:</span>  RSI &lt; 30 (oversold)  AND  price &gt; EMA200  AND  1h bias = BULL
+<span class="ok">SHORT entry:</span> RSI &gt; 70 (overbought) AND  price &lt; EMA200  AND  1h bias = BEAR
+
+<span class="cmt">-- TYPE 2: Momentum Breakout --</span>
+<span class="ok">LONG entry:</span>  RSI &gt; 52  AND  ADX &gt; 35  AND  EMA9 &gt; EMA21  AND  1h bias = BULL
+<span class="ok">SHORT entry:</span> RSI &lt; 48  AND  ADX &gt; 35  AND  EMA9 &lt; EMA21  AND  1h bias = BEAR
+
+<span class="cmt">-- NEUTRAL BIAS OVERRIDE --</span>
+If 1h bias = NEUTRAL but ADX &gt; 35: entry allowed (momentum overrides ambiguity)
+</pre>
+
+<h3>Position Sizing — Per-Token Blended Regime</h3>
+<pre>
+Each token assessed by its own ADX (not just BTC):
+
+Token ADX &lt; 20  → weak   → 4% of wallet per position
+Token ADX 20-30 → normal → 6% of wallet per position
+Token ADX &gt; 30  → strong → but capped by global regime:
+
+Global (BTC ADX):
+  weak   → token max = normal (even if token is strong)
+  normal → token max = normal
+  strong → token uses its own regime fully
+
+<span class="cmt">Max positions: weak=4  normal=4  strong=6</span>
+</pre>
+
+<h3>ATR-Based Dynamic Stop Loss</h3>
+<pre>
+ATR period = 14 candles (15m timeframe)
+SL distance = ATR × 1.5  (clamped min 0.5%, max 2.5%)
+
+Examples:
+  BTC price $78,000  ATR=$450  → SL dist = $675 = 0.87%  (vs fixed 0.8%)
+  SOL price $84      ATR=$0.85 → SL dist = $1.28 = 1.52%  ← wider, prevents whipsaw
+  LUNC price $0.075  ATR=$0.001 → floored at 0.5%          ← protected minimum
+
+Result: volatile tokens get wider SL automatically, stable tokens get tighter SL
+</pre>
+
+<h3>Bear Market Filter (Option C)</h3>
+<pre>
+Checks BTC daily price vs 200-day EMA every 10 cycles (~5 min)
+
+BULL market (BTC &gt; 200d EMA):
+  → Normal trading, full position sizes
+
+BEAR market (BTC &lt; 200d EMA):
+  → LONG entries: only if RSI &lt; 25 (deep oversold only)
+  → SHORT entries: trade normally at full size
+  → Position size: × 0.5 for any longs that open
+  → Max positions: × 0.5
+</pre>
+
+<h3>Trailing Stop</h3>
+<pre>
+Activates when position profit reaches: +0.8% (activation)
+Trail distance: -0.4% from high water mark
+
+Example on SOL LONG entry $84.00:
+  Price rises to $84.67  (+0.8%) → trailing stop activates at $84.33
+  Price rises to $85.50           → trail moves to $85.16
+  Price drops to $85.16           → CLOSE at trail → profit locked
+</pre>
+
+<h3>Cooldown System (per close reason)</h3>
+<table>
+  <tr><th>Close reason</th><th>Candles</th><th>Time</th><th>Logic</th></tr>
+  <tr><td>STOP_LOSS</td><td>3</td><td>45 min</td><td>Trade failed — be cautious</td></tr>
+  <tr><td>TRAILING_STOP</td><td>2</td><td>30 min</td><td>Trend reversed — moderate wait</td></tr>
+  <tr><td>SIGNAL_REVERSAL</td><td>2</td><td>30 min</td><td>Direction changed</td></tr>
+  <tr><td>TAKE_PROFIT</td><td>1</td><td>15 min</td><td>Won cleanly — quick reset</td></tr>
+</table>
+
+<!-- ═══════════════════════════════════════════════════════ FILES -->
+<h2 id="files">ALL FILES</h2>
+
+<div class="file-card">
+  <div class="file-icon">🤖</div>
+  <div>
+    <div class="file-name">rune_btc_sol_futures_bot_v8.py</div>
+    <div class="file-desc">Main trading bot — 1,500+ lines. Connects to Binance, scans tokens every 30s, opens/closes positions, manages trailing stops. Hot-reload config every 30s without restart.</div>
+  </div>
+</div>
+
+<div class="file-card">
+  <div class="file-icon">🌐</div>
+  <div>
+    <div class="file-name">bot_server.py</div>
+    <div class="file-desc">Flask server running on localhost:5000. Parses bot log every 2s, fetches live prices from Binance API, exposes /status endpoint for the control panel.</div>
+  </div>
+</div>
+
+<div class="file-card">
+  <div class="file-icon">📊</div>
+  <div>
+    <div class="file-name">bot_control_panel.html</div>
+    <div class="file-desc">Browser dashboard. Shows live wallet, P&L, open positions with trail SL, bias bar for all tokens, equity curve, signal scan log. Open in any browser.</div>
+  </div>
+</div>
+
+<div class="file-card">
+  <div class="file-icon">⚙</div>
+  <div>
+    <div class="file-name">apex_launcher.py → APEX.exe</div>
+    <div class="file-desc">Windows desktop launcher app. Start/stop bot and server with one click. Visual parameter editor, token basket manager, API key editor, profile system. No CMD windows.</div>
+  </div>
+</div>
+
+<div class="file-card">
+  <div class="file-icon">🔨</div>
+  <div>
+    <div class="file-name">build_exe.py</div>
+    <div class="file-desc">Builds apex_launcher.py into a standalone APEX.exe using PyInstaller. Run once to create the .exe file. No Python needed to run the .exe afterwards.</div>
+  </div>
+</div>
+
+<div class="file-card">
+  <div class="file-icon">📝</div>
+  <div>
+    <div class="file-name">config_override.json</div>
+    <div class="file-desc">All bot parameters. Bot hot-reloads this file every 30s. Edit via launcher, control panel, or Notepad directly. Changing this file never requires a restart.</div>
+  </div>
+</div>
+
+<div class="file-card">
+  <div class="file-icon">🔑</div>
+  <div>
+    <div class="file-name">.env</div>
+    <div class="file-desc">API keys file. Contains testnet and live Binance API keys separately. Never share this file. Edit via launcher → Edit → API Keys.</div>
+  </div>
+</div>
+
+<div class="file-card">
+  <div class="file-icon">📈</div>
+  <div>
+    <div class="file-name">backtester.py</div>
+    <div class="file-desc">90-day historical backtest engine. Runs same strategy on real Binance historical data. Usage: python backtester.py --days 90 --balance 5000</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ INSTALLATION -->
+<h2 id="installation">FRESH INSTALLATION</h2>
+
+<div class="warn-box">⚠️ Complete these steps in order. Skip nothing. Takes about 15-20 minutes total.</div>
+
+<h3>Step 1 — Install Python</h3>
+<div class="step-box">
+  <div class="step-num">STEP 1</div>
+  <p>Download Python 3.11 from: <code>https://www.python.org/downloads/</code></p>
+  <p>During installation — check these two boxes:</p>
+  <pre><span class="ok">☑ Add Python to PATH</span>   ← CRITICAL, must check this
+<span class="ok">☑ Install for all users</span></pre>
+  <p>Verify installation — open CMD and type:</p>
+  <pre><span class="cmd">python --version</span>
+<span class="cmt"># Should show: Python 3.11.x</span></pre>
+</div>
+
+<h3>Step 2 — Install Required Packages</h3>
+<div class="step-box">
+  <div class="step-num">STEP 2</div>
+  <p>Open CMD (Win+R → type cmd → Enter) and run these commands one by one:</p>
+  <pre><span class="cmd">pip install python-binance</span>
+<span class="cmd">pip install pandas</span>
+<span class="cmd">pip install ta</span>
+<span class="cmd">pip install python-dotenv</span>
+<span class="cmd">pip install flask</span>
+<span class="cmd">pip install flask-cors</span>
+<span class="cmd">pip install pyinstaller</span>   <span class="cmt"># only needed to build .exe</span></pre>
+  <p>Or install everything in one line:</p>
+  <pre><span class="cmd">pip install python-binance pandas ta python-dotenv flask flask-cors pyinstaller</span></pre>
+</div>
+
+<h3>Step 3 — Create Trading_bot Folder</h3>
+<div class="step-box">
+  <div class="step-num">STEP 3</div>
+  <pre><span class="cmt"># Create the folder</span>
+<span class="cmd">mkdir C:\Users\YourName\Desktop\Trading_bot</span>
+<span class="cmd">cd C:\Users\YourName\Desktop\Trading_bot</span></pre>
+  <p>Copy all downloaded files into this folder:</p>
+  <pre>Trading_bot/
+<span class="ok">├── rune_btc_sol_futures_bot_v8.py</span>
+<span class="ok">├── bot_server.py</span>
+<span class="ok">├── bot_control_panel.html</span>
+<span class="ok">├── apex_launcher.py</span>
+<span class="ok">├── build_exe.py</span>
+<span class="ok">├── config_override.json</span>
+<span class="ok">└── backtester.py</span></pre>
+</div>
+
+<h3>Step 4 — Create .env File (API Keys)</h3>
+<div class="step-box">
+  <div class="step-num">STEP 4</div>
+  <p>Open Notepad → File → Save As → navigate to Trading_bot folder → name it <code>.env</code> (with the dot, no extension) → Save as type: All Files.</p>
+  <p>Paste this content:</p>
+  <pre><span class="cmt"># TESTNET KEYS — from testnet.binancefuture.com</span>
+<span class="val">BINANCE_TESTNET_API_KEY</span>=your_testnet_key_here
+<span class="val">BINANCE_TESTNET_API_SECRET</span>=your_testnet_secret_here
+
+<span class="cmt"># LIVE KEYS — from binance.com/en/my/settings/api-management</span>
+<span class="val">BINANCE_LIVE_API_KEY</span>=your_live_key_here
+<span class="val">BINANCE_LIVE_API_SECRET</span>=your_live_secret_here</pre>
+  <div class="warn-box">⚠️ Live API key permissions: Enable ONLY "Read" and "Futures". NEVER enable Withdrawals. Set IP restriction to your home IP.</div>
+</div>
+
+<h3>Step 5 — Build APEX.exe (Optional)</h3>
+<div class="step-box">
+  <div class="step-num">STEP 5</div>
+  <p>To create the double-click launcher app:</p>
+  <pre><span class="cmd">cd C:\Users\YourName\Desktop\Trading_bot</span>
+<span class="cmd">python build_exe.py</span>
+<span class="cmt"># Output: dist/APEX.exe</span></pre>
+  <p>Copy <code>dist/APEX.exe</code> into the Trading_bot folder.</p>
+  <div class="info-box">💡 You only need to rebuild the .exe when apex_launcher.py is updated. The bot, server, and config files update independently.</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════ FIRST RUN -->
+<h2 id="first-run">FIRST RUN</h2>
+
+<h3>Option A — Using APEX.exe (Recommended)</h3>
+<pre>Double-click <span class="ok">APEX.exe</span> in Trading_bot folder
+→ Click <span class="ok">▶ START</span> on BOT
+→ Click <span class="ok">▶ START</span> on SERVER
+→ Click <span class="ok">↗ OPEN</span> on PANEL  (opens browser)</pre>
+
+<h3>Option B — Using CMD (Manual)</h3>
+<pre><span class="cmt"># Terminal 1 — run bot</span>
+<span class="cmd">python rune_btc_sol_futures_bot_v8.py</span>
+
+<span class="cmt"># Terminal 2 — run server</span>
+<span class="cmd">python bot_server.py</span>
+
+<span class="cmt"># Browser — open control panel</span>
+Open bot_control_panel.html in Chrome/Edge</pre>
+
+<h3>Expected First Output</h3>
+<pre><span class="ok">Connected to Binance Futures Testnet | 2026-05-03 09:42:02</span>
+<span class="ok">BTCUSDT     leverage set to 2x</span>
+<span class="ok">ETHUSDT     leverage set to 2x</span>
+<span class="cmt">... all 16 tokens ...</span>
+<span class="ok">=== Bot started ===  balance=5000.00 USDT</span>
+<span class="ok">-- Cycle --  regime=normal  ADX(BTC)=29.5  open_pos=0/4</span>
+<span class="ok">[SCAN]  BTCUSDT  signal=HOLD  bias=BULL  rsi=64.2 adx=29.5 [normal]</span></pre>
+
+<!-- ═══════════════════════════════════════════════════════ GOING LIVE -->
+<h2 id="live-trading">GOING LIVE — CHECKLIST</h2>
+
+<ul class="checklist">
+  <li class="done">5+ clean TP closes validated on testnet</li>
+  <li class="done">3+ clean SL closes validated on testnet</li>
+  <li class="done">2+ trailing stop closes validated on testnet</li>
+  <li class="done">48 hours without errors or crashes</li>
+  <li class="done">Bear market filter tested</li>
+  <li class="done">Per-token regime sizing validated</li>
+  <li class="done">ATR-based SL tested across multiple tokens</li>
+  <li>Get live Binance API keys (Futures only, no withdrawals)</li>
+  <li>Add live keys to .env file</li>
+  <li>Set IP restriction on Binance API key</li>
+  <li>Transfer $200-300 to Binance Futures wallet</li>
+  <li>In launcher: Edit → Bot Parameters → set max positions 3-4</li>
+  <li>In launcher: Edit → Bot Parameters → set sizes 5-6%</li>
+  <li>Toggle Testnet OFF in launcher</li>
+  <li>Verify "● LIVE" shows in control panel Mode card</li>
+  <li>Watch first 2-3 trades carefully before walking away</li>
+</ul>
+
+<div class="warn-box">⚠️ Start with $200-300 maximum. The strategy was validated on testnet, not live. Live trading has real slippage, different spreads, and real money psychology. Treat the first week as paid learning.</div>
+
+<!-- ═══════════════════════════════════════════════════════ NEW COMPUTER -->
+<h2 id="new-computer">MOVING TO A NEW COMPUTER</h2>
+
+<h3>What to Copy</h3>
+<p>Copy the entire <code>Trading_bot</code> folder — everything is inside it including your API keys, config, and profiles.</p>
+
+<h3>Steps on New Computer</h3>
+
+<div class="step-box">
+  <div class="step-num">STEP 1</div>
+  <p>Install Python 3.11 (same as fresh install Step 1 above)</p>
+</div>
+
+<div class="step-box">
+  <div class="step-num">STEP 2</div>
+  <p>Install all packages (same as fresh install Step 2 above)</p>
+</div>
+
+<div class="step-box">
+  <div class="step-num">STEP 3</div>
+  <p>Copy your Trading_bot folder to the new computer Desktop</p>
+</div>
+
+<div class="step-box">
+  <div class="step-num">STEP 4</div>
+  <p>Check your IP address on the new machine:</p>
+  <pre>Go to google.com → type "what is my ip" → note the address</pre>
+  <p>If different from your old machine's IP, update on Binance:</p>
+  <pre>Binance → Profile → API Management → Edit key → IP Restrictions → Add new IP
+<span class="warn"># Binance sends confirmation email — click confirm link</span>
+<span class="warn"># Wait 2 minutes for IP to activate</span></pre>
+</div>
+
+<div class="step-box">
+  <div class="step-num">STEP 5</div>
+  <p>Rebuild the .exe (optional — the .py files work fine without it):</p>
+  <pre><span class="cmd">python build_exe.py</span></pre>
+</div>
+
+<div class="step-box">
+  <div class="step-num">STEP 6</div>
+  <p>Run and verify connection:</p>
+  <pre><span class="cmd">python apex_launcher.py</span>
+<span class="cmt"># or double-click APEX.exe</span></pre>
+</div>
+
+<div class="success-box">✓ If you see "Connected to Binance Futures" in the log — everything is working correctly.</div>
+
+<h3>Common Error When Moving Computers</h3>
+<pre><span class="warn">APIError(code=-2015): Invalid API-key, IP, or permissions</span>
+<span class="cmt">→ Means: IP not whitelisted. Add new machine's IP to Binance API settings.</span>
+
+<span class="warn">ModuleNotFoundError: No module named 'pandas'</span>
+<span class="cmt">→ Means: Python packages not installed. Run pip install commands again.</span>
+
+<span class="warn">OSError: Missing API credentials</span>
+<span class="cmt">→ Means: .env file not found or empty. Check file exists in Trading_bot folder.</span></pre>
+
+<!-- ═══════════════════════════════════════════════════════ DAILY USE -->
+<h2 id="daily-use">DAILY USE GUIDE</h2>
+
+<h3>Starting the Bot (Every Day)</h3>
+<pre>1. Double-click APEX.exe
+2. Click ▶ START on BOT
+3. Click ▶ START on SERVER
+4. Click ↗ OPEN PANEL  (verify green dots for all tokens)
+5. Check wallet balance matches Binance</pre>
+
+<h3>Stopping the Bot (Every Day)</h3>
+<pre>1. In Launcher: click ■ STOP on BOT
+2. Click ■ STOP on SERVER
+3. Close APEX.exe
+<span class="warn">⚠ Never just close the CMD/launcher without stopping first
+   — open positions stay managed but log tracking breaks</span></pre>
+
+<h3>Changing Parameters</h3>
+<pre>APEX.exe → Edit → Bot Parameters
+→ Adjust sliders
+→ Click Save & Apply
+→ Bot picks up changes within 30 seconds (no restart needed)
+<span class="ok">✓ Log shows: [CONFIG] take_profit_pct updated: 0.015 -> 0.020</span></pre>
+
+<h3>Adding/Removing Tokens</h3>
+<pre>APEX.exe → Edit → Token Basket
+→ Select token and click Remove, or type new symbol and click Add
+→ Save & Apply
+→ Bot validates new token and sets leverage automatically
+<span class="ok">✓ Log shows: [CONFIG] new symbol NEWUSDT setting up...</span></pre>
+
+<h3>Switching Testnet ↔ Live</h3>
+<pre>APEX.exe → Click TESTNET/LIVE button (top right)
+→ Confirm the dialog
+→ config_override.json updated automatically
+→ Bot reconnects on next cycle
+<span class="ok">✓ Control panel Mode card shows TESTNET or ● LIVE</span></pre>
+
+<!-- ═══════════════════════════════════════════════════════ CONFIG REFERENCE -->
+<h2 id="config-reference">CONFIG REFERENCE</h2>
+
+<table>
+  <tr><th>Parameter</th><th>Default</th><th>Description</th></tr>
+  <tr><td>leverage</td><td>2</td><td>Position leverage multiplier</td></tr>
+  <tr><td>take_profit_pct</td><td>0.015</td><td>Take profit at +1.5% price move</td></tr>
+  <tr><td>stop_loss_pct</td><td>0.008</td><td>Fixed SL fallback if ATR unavailable</td></tr>
+  <tr><td>trailing_activation_pct</td><td>0.008</td><td>Trail activates when profit reaches +0.8%</td></tr>
+  <tr><td>trailing_distance_pct</td><td>0.004</td><td>Trail follows 0.4% behind high water mark</td></tr>
+  <tr><td>atr_sl_mult</td><td>1.5</td><td>SL = ATR × this multiplier</td></tr>
+  <tr><td>atr_sl_min</td><td>0.005</td><td>Minimum SL distance (0.5%)</td></tr>
+  <tr><td>atr_sl_max</td><td>0.025</td><td>Maximum SL distance (2.5%)</td></tr>
+  <tr><td>adx_min_entry</td><td>20</td><td>Minimum ADX to allow any entry</td></tr>
+  <tr><td>adx_momentum</td><td>35</td><td>ADX required for momentum entries</td></tr>
+  <tr><td>adx_weak</td><td>20</td><td>ADX below this = weak regime (4% size)</td></tr>
+  <tr><td>adx_strong</td><td>30</td><td>ADX above this = strong regime (10% size)</td></tr>
+  <tr><td>rsi_oversold</td><td>30</td><td>RSI below this = mean reversion long entry</td></tr>
+  <tr><td>rsi_overbought</td><td>70</td><td>RSI above this = mean reversion short entry</td></tr>
+  <tr><td>rsi_momentum_min</td><td>52</td><td>RSI must be above this for momentum long</td></tr>
+  <tr><td>cooldown_sl</td><td>3</td><td>Candles to wait after SL close (45 min)</td></tr>
+  <tr><td>cooldown_tp</td><td>1</td><td>Candles to wait after TP close (15 min)</td></tr>
+  <tr><td>cooldown_trail</td><td>2</td><td>Candles to wait after trail close (30 min)</td></tr>
+  <tr><td>bear_filter_enabled</td><td>true</td><td>Enable bear market filter</td></tr>
+  <tr><td>bear_rsi_long</td><td>25</td><td>In bear market: only long if RSI below this</td></tr>
+  <tr><td>bear_size_factor</td><td>0.5</td><td>Reduce position size to 50% in bear market</td></tr>
+  <tr><td>testnet</td><td>true</td><td>true=testnet, false=live Binance</td></tr>
+</table>
+
+<!-- ═══════════════════════════════════════════════════════ TROUBLESHOOTING -->
+<h2 id="troubleshooting">TROUBLESHOOTING</h2>
+
+<table>
+  <tr><th>Error</th><th>Cause</th><th>Fix</th></tr>
+  <tr><td>ModuleNotFoundError</td><td>Package not installed</td><td>Run pip install command for missing package</td></tr>
+  <tr><td>APIError -2015</td><td>IP not whitelisted</td><td>Add machine IP to Binance API settings</td></tr>
+  <tr><td>APIError -2014</td><td>Invalid API key</td><td>Check .env file has correct keys</td></tr>
+  <tr><td>OSError: Missing credentials</td><td>.env not found</td><td>Check .env file exists in Trading_bot folder</td></tr>
+  <tr><td>Control panel all gray</td><td>Server not running</td><td>Start server in launcher, restart it if already running</td></tr>
+  <tr><td>Ghost positions in panel</td><td>Server reading old log</td><td>Restart server after restarting bot</td></tr>
+  <tr><td>Bot crashes immediately</td><td>Config JSON invalid</td><td>Download fresh config_override.json and replace</td></tr>
+  <tr><td>Positions not closing</td><td>Network timeout loop</td><td>Old bug — fixed in v8. Close manually on Binance if stuck</td></tr>
+  <tr><td>PYEOF error on close</td><td>Old launcher build</td><td>Rebuild with latest apex_launcher.py</td></tr>
+  <tr><td>Wrong P&L in panel</td><td>Server reading wrong session</td><td>Restart server, then restart bot</td></tr>
+</table>
+
+<!-- ═══════════════════════════════════════════════════════ FUTURE -->
+<h2 id="future">PLANNED IMPROVEMENTS</h2>
+
+<table>
+  <tr><th>Feature</th><th>Priority</th><th>Description</th></tr>
+  <tr><td>Position sync at startup</td><td>🔴 High</td><td>Read open positions from Binance on bot restart — critical for live</td></tr>
+  <tr><td>Telegram notifications</td><td>🔴 High</td><td>Alert on open/close/error via Telegram bot</td></tr>
+  <tr><td>Daily loss limit</td><td>🟡 Medium</td><td>Stop trading if down X% on the day</td></tr>
+  <tr><td>Partial close at TP</td><td>🟡 Medium</td><td>Close 50% at TP, let rest run with trail</td></tr>
+  <tr><td>Multi-session equity curve</td><td>🟡 Medium</td><td>Persist equity across bot restarts</td></tr>
+  <tr><td>Per-token max loss</td><td>🟡 Medium</td><td>Stop trading token after 2 consecutive losses</td></tr>
+  <tr><td>Correlation filter</td><td>🟡 Medium</td><td>Don't open ETH and BTC long simultaneously</td></tr>
+  <tr><td>SOL grid bot</td><td>🟢 Low</td><td>Separate grid trading for SOL accumulation</td></tr>
+  <tr><td>All Binance tokens dropdown</td><td>🟢 Low</td><td>Searchable token list in launcher</td></tr>
+  <tr><td>APEX.exe auto-updater</td><td>🟢 Low</td><td>Check for new versions on startup</td></tr>
+</table>
+
+<hr class="section-divider">
+
+<div style="text-align:center;padding:40px 0;color:#484f58;font-family:Consolas;font-size:12px;">
+  <div style="color:#00d4ff;font-size:24px;font-weight:800;letter-spacing:6px;">APEX</div>
+  <div style="margin-top:8px;">TRADING ENGINE v8 — BUILT MAY 2026</div>
+  <div style="margin-top:4px;">Sasa Gavrilovic — Belgrade, Serbia</div>
+  <div style="margin-top:16px;">Built with Python, Binance API, Flask, tkinter</div>
+  <div style="margin-top:4px;">Strategy: RSI + ADX + EMA momentum/reversion hybrid</div>
+</div>
+
+</div>
+</body>
+</html>

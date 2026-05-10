@@ -1,0 +1,2 @@
+If built folder has bot_server.py only inside _internal, this version supports that.
+Rebuild with build_apex_v3_onedir.bat, then run dist\APEX_v3\APEX_v3.exe.

@@ -1,0 +1,1 @@
+FIX3: Replaced simplified monitor with detailed APEX monitor UI based on uploaded bot_control_panel(5).html. Keeps per-instance port behavior, adds safe close/stop modal confirmations, /journal endpoint, daily metrics and circuit summaries.

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>APEX User Guide v9</title>
+<style>
+body{margin:0;background:#0d1117;color:#c9d1d9;font-family:Segoe UI,system-ui,sans-serif;line-height:1.65} .cover{padding:46px 30px;text-align:center;background:linear-gradient(135deg,#0d1117,#161b22);border-bottom:2px solid #00d4ff}.cover h1{font:800 48px Consolas,monospace;color:#00d4ff;letter-spacing:8px;margin:0}.cover p{color:#8b949e;letter-spacing:2px}.wrap{max-width:980px;margin:auto;padding:34px 26px}h2{font:700 25px Consolas,monospace;color:#00d4ff;border-bottom:1px solid #30363d;padding-bottom:10px;margin-top:42px}h3{color:#fff;margin-top:26px}.card{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:16px 20px;margin:14px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}.good{border-left:3px solid #3fb950}.warn{border-left:3px solid #d29922}.danger{border-left:3px solid #f85149}.info{border-left:3px solid #00d4ff}code,pre{font-family:Consolas,monospace}code{background:#0d1117;border:1px solid #30363d;color:#79c0ff;border-radius:4px;padding:2px 6px}pre{background:#0d1117;border:1px solid #30363d;border-left:3px solid #00d4ff;border-radius:6px;padding:14px;overflow:auto;color:#d7e8f7}table{width:100%;border-collapse:collapse;margin:14px 0}th,td{border:1px solid #30363d;padding:9px 12px;text-align:left;vertical-align:top}th{background:#161b22;color:#00d4ff;font-family:Consolas,monospace}.toc{background:#161b22;border:1px solid #30363d;border-radius:8px;padding:18px}.toc a{color:#8b949e;text-decoration:none}.toc a:hover{color:#00d4ff}.pill{display:inline-block;border:1px solid #00d4ff;color:#00d4ff;border-radius:20px;padding:3px 10px;margin:4px;font:12px Consolas,monospace}</style>
+</head><body>
+<div class="cover"><h1>APEX</h1><p>TRADING ENGINE v9 — USER GUIDE</p><span class="pill">One-way mode</span><span class="pill">Safe Stop</span><span class="pill">Market Bias</span><span class="pill">Soft Exit</span><span class="pill">Backtester 7–360d</span></div>
+<div class="wrap">
+<div class="toc"><b>Contents</b><ol><li><a href="#daily">Daily start/stop</a></li><li><a href="#status">Bot status</a></li><li><a href="#close">Close / Stop Manager</a></li><li><a href="#bias">Market Bias slider</a></li><li><a href="#soft">Soft Exit</a></li><li><a href="#tokens">Token control</a></li><li><a href="#hours">Trading hours</a></li><li><a href="#fees">Funding & fees</a></li><li><a href="#config">Config safety</a></li><li><a href="#backtest">Backtester</a></li><li><a href="#trouble">Troubleshooting</a></li></ol></div>
+<h2 id="daily">Daily Use</h2>
+<div class="card info"><h3>Start</h3><pre>1. Start APEX.exe
+2. START SERVER
+3. START BOT
+4. Open Dashboard
+5. Confirm SERVER ONLINE and BOT RUNNING</pre></div>
+<div class="card warn"><h3>Stop</h3><p>Use <code>SAFE STOP</code> for normal shutdown. It stops new entries, keeps managing open positions, and exits when flat.</p></div>
+<h2 id="status">Runtime Status</h2><table><tr><th>Status</th><th>Meaning</th></tr><tr><td>🟢 BOT RUNNING</td><td>Trading engine is scanning, opening trades if signals appear, and managing open positions.</td></tr><tr><td>🟡 SAFE STOP</td><td>No new entries. Existing positions are still managed until closed.</td></tr><tr><td>🔴 BOT STOPPED</td><td>Trading engine is not running. Server may still be online.</td></tr></table>
+<div class="card danger"><b>Important:</b> <code>SERVER ONLINE</code> does not mean the bot is trading. Server only feeds the dashboard.</div>
+<h2 id="close">Close / Stop Manager</h2><table><tr><th>Button</th><th>What it does</th><th>Binance positions</th></tr><tr><td>STOP BOT ONLY</td><td>Stops Python bot immediately.</td><td>Positions stay open.</td></tr><tr><td>SAFE STOP</td><td>No new trades; bot waits until all positions are closed.</td><td>Managed by TP/SL/trailing.</td></tr><tr><td>DISABLE SELECTED</td><td>Selected tokens are disabled for new trading.</td><td>Existing positions stay open.</td></tr><tr><td>MARKET CLOSE SELECTED</td><td>Closes selected symbols by market order.</td><td>Selected symbols closed now.</td></tr><tr><td>EMERGENCY CLOSE ALL</td><td>Market-closes every futures position.</td><td>Everything closed now.</td></tr></table>
+<h2 id="bias">Market Bias Slider</h2><div class="grid"><div class="card good"><h3>AUTO</h3><p>Bot decides market mode using BTC regime and token 1h bias.</p></div><div class="card warn"><h3>MANUAL</h3><p>You choose bull/bear percentage in 10% steps. This affects new trades and size weighting.</p></div></div><pre>0% BEAR / 100% BULL → favor LONG only
+50% / 50%            → mixed
+100% BEAR / 0% BULL → favor SHORT only</pre><p>Changing bias does not close existing positions by default.</p>
+<h2 id="soft">Soft Exit</h2><p>Soft Exit is optional. When enabled, if you change bias, the bot can close only opposite positions that are already profitable above your threshold.</p><pre>Switch to BULL:
+SHORT +0.4% → can close
+SHORT -0.2% → stays open and protected</pre>
+<h2 id="tokens">Token Control</h2><p>Tokens that can trade are in <code>config_override.json → symbols</code>. A token can also be disabled using <code>symbol_overrides</code>.</p><pre>"symbol_overrides": {
+  "HBARUSDT": { "enabled": false },
+  "ETHFIUSDT": { "take_profit_pct": 0.018, "stop_loss_pct": 0.008 }
+}</pre>
+<h2 id="hours">Trading Hours</h2><p>24h trading ON means new trades can open anytime. If OFF, new entries only happen during configured windows.</p><pre>Window examples:
+13:00 → 15:00
+16:00 → 09:00  (overnight window)</pre><p>Open positions are still managed outside windows.</p>
+<h2 id="fees">Funding & Fees</h2><p>The dashboard can show estimated close fee, latest funding rate, and estimated net if closed now.</p><pre>Unrealized PnL - close fee +/- funding estimate = net if closed now</pre>
+<h2 id="config">Config Safety</h2><div class="card danger"><p>Never leave a trailing comma in JSON. This is invalid:</p><pre>"symbol_overrides": {},
+}</pre><p>Correct:</p><pre>"symbol_overrides": {}
+}</pre></div><p>Dashboard Save & Apply should merge with the existing config so Telegram/API/custom fields are preserved. Backups are stored in <code>config_backups/</code>.</p>
+<h2 id="backtest">Backtester</h2><p>Backtester uses the same config as the live bot. If you change symbols or bias in the dashboard and save, the next backtest follows it.</p><pre>python backtester.py --days 90 --balance 5000 --no-chart
+python backtester.py --days 180 --symbols ETHFIUSDT FETUSDT ICPUSDT --no-chart</pre><p>Supported days: <code>7, 14, 30, 60, 90, 180, 360</code>.</p>
+<h2 id="trouble">Troubleshooting</h2><table><tr><th>Problem</th><th>Likely cause</th><th>Fix</th></tr><tr><td>Dashboard says bot running after stop</td><td>Dashboard was showing server online</td><td>Use latest runtime-status files; check BOT badge separately.</td></tr><tr><td>Config shortened / Telegram missing</td><td>Old save logic overwrote config</td><td>Use safe-merge server and restore from config_backups.</td></tr><tr><td>ADX(BTC)=0.0</td><td>BTC not loaded as market proxy</td><td>Use updated bot that fetches BTC proxy even if BTC not in basket.</td></tr><tr><td>Hedge mode spam</td><td>Bot tried hedge setup on one-way account</td><td>Use <code>position_mode: ONE_WAY</code>.</td></tr></table>
+</div></body></html>

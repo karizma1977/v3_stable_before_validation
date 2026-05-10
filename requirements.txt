@@ -1,0 +1,10 @@
+flask
+flask-cors
+python-binance
+python-dotenv
+pandas
+numpy
+requests
+matplotlib
+ta
+websocket-client

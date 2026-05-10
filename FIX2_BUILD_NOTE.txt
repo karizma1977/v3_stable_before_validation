@@ -1,0 +1,14 @@
+FIX2: PyInstaller 6 may place data files in dist/APEX_v3/_internal.
+The Control Center can read them there, but child Python processes are safer when
+runtime scripts are also copied beside APEX_v3.exe.
+
+This build script now explicitly copies bot_server.py, engine, dashboard HTML,
+backtester, position manager, and runtime_paths.py to dist/APEX_v3 after build.
+
+After building, your dist/APEX_v3 folder should contain at least:
+- APEX_v3.exe
+- bot_server.py
+- apex_trading_engine_v8.py
+- config_override.json
+- dashboard_monitor.html
+- runtime_paths.py
