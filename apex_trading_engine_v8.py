@@ -23,6 +23,7 @@ import sys
 import json
 import time
 import logging
+import atexit
 from datetime import datetime, timezone
 from decimal import Decimal, ROUND_DOWN
 from dataclasses import dataclass, field
@@ -183,6 +184,7 @@ CONFIG = {
 CONFIG_OVERRIDE_FILE = Path(__file__).parent / "config_override.json"
 CONTROL_FILE = Path(__file__).parent / "control_command.json"
 RUNTIME_STATUS_FILE = Path(__file__).parent / "bot_runtime_status.json"
+BOT_PID_FILE = Path(os.environ.get("APEX_BASE_DIR", Path(__file__).parent)) / "runtime" / "apex_bot.pid"
 LAST_CONFIG_ERROR = None
 EXCHANGE_HEDGE_MODE = None  # actual Binance account mode; True=hedge, False=one-way
 
@@ -234,6 +236,29 @@ def save_config_symbols_safely(symbols: list):
         log.info("  [CONFIG] saved validated symbols back to config_override.json")
     except Exception as e:
         log.warning("  [CONFIG] could not persist validated symbols: %s", e)
+
+
+def write_bot_pid_file():
+    """Write this engine process PID for dashboard runtime detection only."""
+    try:
+        BOT_PID_FILE.parent.mkdir(parents=True, exist_ok=True)
+        BOT_PID_FILE.write_text(str(os.getpid()), encoding="utf-8")
+    except Exception:
+        pass
+
+
+def remove_bot_pid_file():
+    """Remove this engine process PID file on graceful shutdown only."""
+    try:
+        if BOT_PID_FILE.exists():
+            current = BOT_PID_FILE.read_text(encoding="utf-8", errors="ignore").strip()
+            if current == str(os.getpid()):
+                BOT_PID_FILE.unlink()
+    except Exception:
+        pass
+
+
+atexit.register(remove_bot_pid_file)
 
 
 def write_runtime_status(status: str, cfg: dict = None, extra: dict = None):
@@ -1867,7 +1892,8 @@ def run_bot():
     _last_bias_side   = None    # for optional soft-exit on bias changes
     _heartbeat_secs  = cfg.get("telegram_heartbeat_hrs", 4) * 3600
 
-    write_runtime_status("RUNNING", cfg, {"phase": "started"})
+    write_bot_pid_file()
+    write_runtime_status("RUNNING", cfg, {"phase": "started", "pid": os.getpid()})
 
     log.info(
         "=== Bot started ===  symbols=%s  leverage=%dx  mode=%s(%.0f%%)  "
@@ -2152,6 +2178,7 @@ def run_bot():
                 log.warning("  [SAFE STOP] no open positions left — exiting bot loop")
                 clear_one_shot_commands(control_cmd)
                 write_runtime_status("STOPPED", cfg, {"reason": "safe_stop_complete", "open_positions": 0, "safe_stop": False})
+                remove_bot_pid_file()
                 break
 
             if target_hit:
@@ -2556,6 +2583,7 @@ def run_bot():
                 tg_send(cfg, chr(9888) + " <b>APEX ERROR</b>" + chr(10) + str(e)[:200])
         except KeyboardInterrupt:
             write_runtime_status("STOPPED", cfg, {"reason": "keyboard_interrupt", "open_positions": len(positions)})
+            remove_bot_pid_file()
             log.info("Bot stopped by user.")
             profit_mgr.summary()
             log.info("Open positions at shutdown: %d", len(positions))

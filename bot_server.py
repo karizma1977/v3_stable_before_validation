@@ -2160,14 +2160,20 @@ def status():
     data["bot_status"] = runtime.get("bot_status", "STOPPED")
     try:
         truth = _bot_process_truth()
+        runtime_status = str(runtime.get("bot_status", "STOPPED")).upper()
+        runtime_running = runtime_status == "RUNNING"
+        live_running = bool(runtime_running or truth.get("bot_running") or truth.get("bot_pid_running"))
         data.update(truth)
-        # Prefer actual process truth for Web Terminal START/STOP state.
-        if truth["bot_running"]:
+        data["bot_running"] = live_running
+        data["engine_running"] = live_running
+        # RUNNING from runtime status or a live PID always wins; a stale/missing
+        # PID file or old STOPPED value must not override a live RUNNING state.
+        if live_running:
             data["bot_status"] = "RUNNING"
-        elif str(data.get("bot_status","")).upper() not in ("SAFE_STOP", "CONFIG_ERROR"):
+        elif runtime_status in ("SAFE_STOP", "CONFIG_ERROR", "ERROR"):
+            data["bot_status"] = runtime_status
+        else:
             data["bot_status"] = "STOPPED"
-            data["bot_running"] = False
-            data["engine_running"] = False
     except Exception as e:
         data["bot_process_error"] = str(e)
     data["config_error"] = runtime.get("config_error")
@@ -2299,9 +2305,9 @@ def journal():
         })
     return jsonify({"ok": True, "count": len(out), "trades": out})
 
-@app.route("/analytics")
-def analytics():
-    return jsonify({
+def _analytics_payload():
+    """Read-only dashboard analytics assembled from already parsed status state."""
+    return {
         "symbol_stats": state.get("symbol_stats", {}),
         "risk_alerts": state.get("risk_alerts", []),
         "equity_current": state.get("equity_current", 0),
@@ -2311,7 +2317,20 @@ def analytics():
         "equity_drawdown_pct": state.get("equity_drawdown_pct", 0),
         "bot_age_sec": state.get("bot_age_sec"),
         "bot_stale": state.get("bot_stale", True),
-    })
+        "trades": state.get("trades", []),
+        "scans": state.get("scans", {}),
+        "scan_log": state.get("scan_log", []),
+    }
+
+
+@app.route("/analytics")
+def analytics():
+    return jsonify(_analytics_payload())
+
+
+@app.route("/analytics/full")
+def analytics_full():
+    return jsonify(_analytics_payload())
 
 
 
