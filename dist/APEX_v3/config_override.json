@@ -1,8 +1,7 @@
 {
   "symbols": [
     "4USDT",
-    "RAVEUSDT",
-    "BTCUSDT"
+    "RAVEUSDT"
   ],
   "testnet": true,
   "server_port": 5050,
@@ -91,8 +90,8 @@
   "allow_same_symbol_reentry": false,
   "max_same_symbol_positions": 1,
   "atr_period": 14,
-  "atr_sl_mult": 1.5,
-  "atr_tp_mult": 0,
+  "atr_sl_mult": 1.2,
+  "atr_tp_mult": 2.5,
   "atr_sl_min": 0.005,
   "atr_sl_max": 0.025,
   "max_correlated_longs": 3,
@@ -112,8 +111,26 @@
   "soft_exit_min_profit_pct": 0.05,
   "symbol_overrides": {},
   "manual_bias_influence_pct": 50,
-  "bot_instance_name": "APEX",
-  "market_control_mode": "manual",
+  "bot_instance_name": "APEX_SCALPER_01",
+  "market_control_mode": "auto_manual",
   "risk_profile": "normal",
-  "soft_exit_threshold_pct": 0.0005
+  "soft_exit_threshold_pct": 0.0005,
+  "min_trade_score": 6,
+  "strong_trade_score": 8,
+  "dynamic_position_sizing": true,
+  "score_size_multiplier": 1.25,
+  "block_low_volume_regime": true,
+  "block_volatile_range": true,
+  "low_volume_factor": 0.75,
+  "compressed_atr_pct": 0.006,
+  "volatile_atr_pct": 0.025,
+  "regime_adx_no_trade": 14,
+  "regime_adx_trend": 24,
+  "regime_adx_range": 20,
+  "regime_adx_volatile_max": 22,
+  "regime_debug": true,
+  "loss_cluster_enabled": true,
+  "loss_cluster_count": 3,
+  "loss_cluster_window_sec": 1200,
+  "loss_cluster_cooldown_sec": 1800
 }

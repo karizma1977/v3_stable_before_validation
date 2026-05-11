@@ -210,50 +210,7 @@ async function loadApexChart(kind,symbol,position=null){ symbol=validChartSymbol
 function selectApexChartSymbol(kind,symbol,position=null){ clearInterval(APEX_CHARTS[kind].timer); loadApexChart(kind,symbol,position); APEX_CHARTS[kind].timer=setInterval(()=>{ if(APEX_CHARTS[kind].symbol) loadApexChart(kind,APEX_CHARTS[kind].symbol,APEX_CHARTS[kind].position); },7000); }
 function bindChartControls(){ ['token','position'].forEach(kind=>{ $(kind+'ChartTimeframe')?.addEventListener('change',()=>{ if(APEX_CHARTS[kind].symbol) selectApexChartSymbol(kind,APEX_CHARTS[kind].symbol,APEX_CHARTS[kind].position); }); $(kind+'ChartRsi')?.addEventListener('change',()=>{ if(APEX_CHARTS[kind].symbol) loadApexChart(kind,APEX_CHARTS[kind].symbol,APEX_CHARTS[kind].position); }); $('refresh'+(kind==='token'?'Token':'Position')+'Chart')?.addEventListener('click',()=>{ if(APEX_CHARTS[kind].symbol) loadApexChart(kind,APEX_CHARTS[kind].symbol,APEX_CHARTS[kind].position); }); }); }
 function renderTokenManager(){ const body=$('tokenRows'); if(!body) return; const symbols=(CFG.symbols||[]).map(s=>String(s).toUpperCase()); const disabled=new Set((CFG.disabled_symbols||[]).map(s=>String(s).toUpperCase())); if(!symbols.length){ body.innerHTML='<tr><td colspan="8">No active basket symbols.</td></tr>'; return; } body.innerHTML=symbols.map(sym=>{ const sc=scanFor(sym); const en=!disabled.has(sym); return `<tr class="tokenSelectable" data-chart-kind="token" data-symbol="${htmlEscape(sym)}"><td><b>${htmlEscape(sym)}</b></td><td><div class="switch ${en?'on':''}" data-toggle="${htmlEscape(sym)}"></div></td><td>${htmlEscape(sc.signal||'WAIT')}</td><td>${htmlEscape(sc.bias||'—')}</td><td>${fmt(sc.rsi,1)}</td><td>${fmt(sc.adx,1)}</td><td><span class="pill ${String(sc.signal||'WAIT').includes('LONG')?'green':String(sc.signal||'').includes('SHORT')?'red':'cyan'}">${htmlEscape(sc.signal||'WAIT')}</span> ${htmlEscape(sc.reason||'No scan yet')}</td><td><div class="rowActions"><button class="btn small green" data-bt="${htmlEscape(sym)}">RUN BT</button><button class="btn small amber" data-disable="${htmlEscape(sym)}">${en?'DISABLE':'ENABLE'}</button><button class="btn small red" data-remove="${htmlEscape(sym)}">REMOVE</button></div></td></tr>`; }).join(''); body.querySelectorAll('tr[data-symbol]').forEach(r=>r.addEventListener('click',()=>selectApexChartSymbol('token',r.dataset.symbol,findPosition(r.dataset.symbol)))); body.querySelectorAll('[data-remove]').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); removeToken(b.dataset.remove); })); body.querySelectorAll('[data-disable]').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); toggleToken(b.dataset.disable, disabled.has(b.dataset.disable)); })); body.querySelectorAll('[data-toggle]').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); toggleToken(b.dataset.toggle, disabled.has(b.dataset.toggle)); })); body.querySelectorAll('[data-bt]').forEach(b=>b.addEventListener('click',e=>{ e.stopPropagation(); quickBacktestToken(b.dataset.bt); })); }
-function parseSymbolInputClient(raw) {
-  const parsed = String(raw || "")
-    .split(/[,\s]+/)
-    .map(s => String(s || "").trim().toUpperCase())
-    .filter(Boolean)
-    .map(s => s.replace(/[^A-Z0-9]/g, ""))
-    .filter(Boolean)
-    .map(s => s.endsWith("USDT") ? s : s + "USDT");
-
-  return [...new Set(parsed)];
-}
-
-async function addToken(){
-  const raw = ($('symbolSearch')?.value || '').toUpperCase().trim();
-  const requested = parseSymbolInputClient(raw);
-
-  if(!requested.length){
-    return toast('Enter one or more symbols first', true);
-  }
-
-  try{
-    const j = await api('/terminal/tokens/add',{
-      method:'POST',
-      headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({symbols:requested})
-    });
-
-    CFG.symbols = j.symbols || CFG.symbols;
-
-    if($('symbolSearch')) $('symbolSearch').value='';
-    renderSuggestions();
-
-    const parts=[];
-    if((j.added||[]).length) parts.push('added '+j.added.join(', '));
-    if((j.duplicates||[]).length) parts.push('duplicates '+j.duplicates.join(', '));
-    if((j.invalid||[]).length) parts.push('invalid '+j.invalid.map(x=>x.symbol).join(', '));
-
-    toast(parts.join(' • ') || 'Token update saved');
-    renderTokenManager();
-
-  }catch(e){
-    toast('Add token failed: '+e.message, true);
-  }
-}
+async function addToken(){ const raw=($('symbolSearch')?.value||'').toUpperCase().trim(); const requested=parseSymbolInputClient(raw); if(!requested.length) return toast('Enter one or more symbols first',true); try{ const j=await api('/terminal/tokens/add',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({symbols:requested})}); CFG.symbols=j.symbols||CFG.symbols; $('symbolSearch').value=''; renderSuggestions(); const parts=[]; if((j.added||[]).length) parts.push('added '+j.added.join(', ')); if((j.duplicates||[]).length) parts.push('duplicates '+j.duplicates.join(', ')); if((j.invalid||[]).length) parts.push('invalid '+j.invalid.map(x=>x.symbol).join(', ')); toast(parts.join(' · ')||'Token update saved'); renderTokenManager(); }catch(e){ toast('Add token failed: '+e.message,true); } }
 async function removeToken(sym){ const c=prompt('Type REMOVE '+sym+' to remove from basket. This does not close positions.'); if(c!=='REMOVE '+sym) return; try{ const j=await api('/terminal/tokens/remove',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({symbol:sym})}); CFG.symbols=j.symbols||[]; CFG.disabled_symbols=j.disabled_symbols||[]; toast(sym+' removed'); renderTokenManager(); }catch(e){ toast('Remove failed: '+e.message,true); } }
 async function toggleToken(sym,enable){ try{ const j=await api('/terminal/tokens/toggle',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({symbol:sym,enabled:enable})}); CFG.disabled_symbols=j.disabled_symbols||[]; toast(sym+(enable?' enabled':' disabled')); renderTokenManager(); }catch(e){ toast('Toggle failed: '+e.message,true); } }
 async function quickBacktestToken(sym){ try{ setText('tokenBtStatus','Starting quick backtest for '+sym+'...'); const j=await api('/terminal/backtest/run',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({symbols:[sym],days:Number($('btDays')?.value||60),balance:Number($('btBalance')?.value||5000),chart:false})}); setText('tokenBtStatus', JSON.stringify(j,null,2)); }catch(e){ setText('tokenBtStatus','Backtest failed: '+e.message); } }

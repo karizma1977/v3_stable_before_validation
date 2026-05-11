@@ -1,4 +1,4 @@
-('C:\\Users\\Sasa Gavrilovic\\APEX_GITHUB_TEST\\build\\APEX_v3\\PYZ-00.pyz',
+('C:\\Users\\Sasa Gavrilovic\\APEX_STABLE\\build\\APEX_v3\\PYZ-00.pyz',
  [('__future__',
    'C:\\Users\\Sasa '
    'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\__future__.py',
