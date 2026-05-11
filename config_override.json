@@ -111,8 +111,8 @@
   "soft_exit_min_profit_pct": 0.05,
   "symbol_overrides": {},
   "manual_bias_influence_pct": 50,
-  "bot_instance_name": "APEX_SCALPER_01",
-  "market_control_mode": "auto_manual",
+  "bot_instance_name": "APEX",
+  "market_control_mode": "manual",
   "risk_profile": "normal",
   "soft_exit_threshold_pct": 0.0005
 }

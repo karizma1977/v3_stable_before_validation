@@ -1,5 +1,4 @@
-('C:\\Users\\Sasa '
- 'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX25_TELEGRAM_STATUS\\build\\APEX_v3\\APEX_v3.exe',
+('C:\\Users\\Sasa Gavrilovic\\APEX_GITHUB_TEST\\build\\APEX_v3\\APEX_v3.exe',
  False,
  False,
  True,
@@ -31,32 +30,30 @@
  None,
  None,
  None,
- 'C:\\Users\\Sasa '
- 'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX25_TELEGRAM_STATUS\\build\\APEX_v3\\APEX_v3.pkg',
+ 'C:\\Users\\Sasa Gavrilovic\\APEX_GITHUB_TEST\\build\\APEX_v3\\APEX_v3.pkg',
  [('pyi-contents-directory _internal', '', 'OPTION'),
   ('PYZ-00.pyz',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX25_TELEGRAM_STATUS\\build\\APEX_v3\\PYZ-00.pyz',
+   'C:\\Users\\Sasa Gavrilovic\\APEX_GITHUB_TEST\\build\\APEX_v3\\PYZ-00.pyz',
    'PYZ'),
   ('struct',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX25_TELEGRAM_STATUS\\build\\APEX_v3\\localpycs\\struct.pyc',
+   'Gavrilovic\\APEX_GITHUB_TEST\\build\\APEX_v3\\localpycs\\struct.pyc',
    'PYMODULE'),
   ('pyimod01_archive',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX25_TELEGRAM_STATUS\\build\\APEX_v3\\localpycs\\pyimod01_archive.pyc',
+   'Gavrilovic\\APEX_GITHUB_TEST\\build\\APEX_v3\\localpycs\\pyimod01_archive.pyc',
    'PYMODULE'),
   ('pyimod02_importers',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX25_TELEGRAM_STATUS\\build\\APEX_v3\\localpycs\\pyimod02_importers.pyc',
+   'Gavrilovic\\APEX_GITHUB_TEST\\build\\APEX_v3\\localpycs\\pyimod02_importers.pyc',
    'PYMODULE'),
   ('pyimod03_ctypes',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX25_TELEGRAM_STATUS\\build\\APEX_v3\\localpycs\\pyimod03_ctypes.pyc',
+   'Gavrilovic\\APEX_GITHUB_TEST\\build\\APEX_v3\\localpycs\\pyimod03_ctypes.pyc',
    'PYMODULE'),
   ('pyimod04_pywin32',
    'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX25_TELEGRAM_STATUS\\build\\APEX_v3\\localpycs\\pyimod04_pywin32.pyc',
+   'Gavrilovic\\APEX_GITHUB_TEST\\build\\APEX_v3\\localpycs\\pyimod04_pywin32.pyc',
    'PYMODULE'),
   ('pyiboot01_bootstrap',
    'C:\\Users\\Sasa '
@@ -67,13 +64,12 @@
    'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\hooks\\rthooks\\pyi_rth_inspect.py',
    'PYSOURCE'),
   ('apex_server_launcher',
-   'C:\\Users\\Sasa '
-   'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX25_TELEGRAM_STATUS\\apex_server_launcher.py',
+   'C:\\Users\\Sasa Gavrilovic\\APEX_GITHUB_TEST\\apex_server_launcher.py',
    'PYSOURCE')],
  [],
  False,
  False,
- 1778435357,
+ 1778487251,
  [('runw.exe',
    'C:\\Users\\Sasa '
    'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\PyInstaller\\bootloader\\Windows-64bit-intel\\runw.exe',

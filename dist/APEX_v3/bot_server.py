@@ -19,6 +19,7 @@ Endpoints:
 import os
 import re
 import json
+import math
 import time
 import threading
 import subprocess
@@ -35,7 +36,7 @@ from runtime_paths import (
     CONFIG_BACKUP_DIR, PROCESS_LOG_DIR, server_port,
 )
 
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, jsonify, request, send_from_directory, Response
 from flask_cors import CORS
 from apex_order_guard import cleanup_protective_orders, calc_tp_sl_usd_for_position
 
@@ -937,6 +938,26 @@ def _update_control(**kwargs):
     return cmd
 
 
+def _normalize_close_pct(pct):
+    """Normalize close percentage input to a safe 0.01-1.0 fraction.
+
+    The UI sends whole percentages (25/50/75/100), but API callers may send
+    fractions (0.25/0.5/0.75/1). Keep this endpoint-specific helper away from
+    trading strategy logic.
+    """
+    try:
+        pct_f = float(pct)
+    except (TypeError, ValueError):
+        raise ValueError("Invalid pct")
+    if not math.isfinite(pct_f) or pct_f <= 0:
+        raise ValueError("pct must be greater than 0")
+    if pct_f > 1:
+        pct_f = pct_f / 100.0
+    if pct_f <= 0 or pct_f > 1:
+        raise ValueError("pct must be between 0.01 and 1.0, or 1 and 100")
+    return max(0.01, min(1.0, pct_f))
+
+
 def _close_binance_positions(symbols=None, pct=1.0):
     """Market-close Binance futures positions now. pct=1.0 closes full size, 0.25 closes 25%."""
     global binance_client
@@ -962,11 +983,7 @@ def _close_binance_positions(symbols=None, pct=1.0):
                 side = "SELL" if amt > 0 else "BUY"
                 pos_side = "LONG" if amt > 0 else "SHORT"
                 full_qty = abs(amt)
-                try:
-                    pct_f = float(pct or 1.0)
-                except Exception:
-                    pct_f = 1.0
-                pct_f = max(0.01, min(1.0, pct_f))
+                pct_f = _normalize_close_pct(pct)
                 qty = full_qty if pct_f >= 0.999 else full_qty * pct_f
                 # Cancel stop/TP orders only when closing the full position.
                 # For partial closes, leave protective orders intact and let the bot resync next cycle.
@@ -1188,6 +1205,20 @@ def _current_bot_pid():
     return None
 
 
+def _bot_process_truth():
+    """Return process truth for this terminal's own trading engine only."""
+    pid = _current_bot_pid()
+    pids = _find_engine_pids()
+    running = bool(pid and _pid_running(pid))
+    return {
+        'bot_pid': pid,
+        'bot_pid_running': running,
+        'engine_pids': pids,
+        'bot_running': running,
+        'engine_running': running,
+    }
+
+
 def _tail_file(path: Path, max_chars: int = 5000) -> str:
     try:
         if not path.exists():
@@ -1285,17 +1316,64 @@ def terminal_stop_bot():
 
 @app.route('/terminal/control/process_state')
 def terminal_process_state():
-    pid = _current_bot_pid()
-    pids = _find_engine_pids()
+    truth = _bot_process_truth()
     return jsonify({
         'ok': True,
-        'bot_pid': pid,
-        'bot_pid_running': _pid_running(pid) if pid else False,
-        'engine_pids': pids,
+        **truth,
         'pid_file': str(BOT_PID_FILE),
         'engine_file': str(ENGINE_FILE),
         'base_dir': str(BASE_DIR),
     })
+
+
+
+@app.route('/terminal/shutdown', methods=['POST'])
+def terminal_shutdown():
+    """Safely close this Web Terminal server without touching unrelated processes.
+
+    The server refuses to exit while this APEX engine is running unless the
+    request explicitly includes force=true. Even when forced, it only exits the
+    current Flask server process and never scans/kills unrelated python.exe
+    processes.
+    """
+    body = request.get_json(silent=True) or {}
+    force = bool(body.get('force') or request.args.get('force') in ('1', 'true', 'yes'))
+    truth = _bot_process_truth()
+    if truth.get('bot_running') and not force:
+        return jsonify({
+            'ok': False,
+            'error': 'Bot is still running. Stop bot first or use Safe Stop.',
+            **truth,
+        }), 409
+
+    _append_process_log('server_process.log', f"[WEB] Terminal shutdown requested force={force} bot_running={truth.get('bot_running')}")
+
+    shutdown_func = request.environ.get('werkzeug.server.shutdown')
+
+    def _exit_server():
+        try:
+            if shutdown_func:
+                shutdown_func()
+                return
+        except Exception:
+            pass
+        time.sleep(0.25)
+        os._exit(0)
+
+    threading.Timer(0.25, _exit_server).start()
+    return jsonify({
+        'ok': True,
+        'message': 'Terminal closed. You may close this tab.',
+        **truth,
+    })
+
+
+@app.route('/terminal/close_notice', methods=['POST'])
+def terminal_close_notice():
+    truth = _bot_process_truth()
+    if not truth.get('bot_running'):
+        _append_process_log('server_process.log', '[WEB] Browser tab closed while bot stopped')
+    return jsonify({'ok': True, **truth})
 
 
 
@@ -1358,8 +1436,8 @@ def terminal_stream():
             try:
                 payload = {
                     'ts': datetime.now().isoformat(timespec='seconds'),
-                    'status': _read_runtime_status(),
-                    'config': _load_config_safe(),
+                    'status': {**_read_runtime_status(), **_bot_process_truth()},
+                    'config': _public_config(_load_config_safe()),
                 }
                 yield 'event: status\n'
                 yield 'data: ' + json.dumps(payload, default=str) + '\n\n'
@@ -1532,11 +1610,33 @@ def control_close_symbols():
 def control_close_symbol_pct():
     data = request.get_json(silent=True) or {}
     sym = (data.get("symbol") or "").upper().strip()
-    pct = data.get("pct", 1.0)
+    pct_raw = data.get("pct", 1.0)
     if not sym:
         return jsonify({"ok": False, "error": "Missing symbol"}), 400
+    try:
+        pct = _normalize_close_pct(pct_raw)
+    except ValueError as e:
+        return jsonify({"ok": False, "error": str(e)}), 400
+
     result = _close_binance_positions([sym], pct=pct)
-    return jsonify({"ok": bool(result.get("ok")), "symbol": sym, "pct": pct, "binance": result})
+    pct_percent = int(round(pct * 100))
+    if not result.get("ok"):
+        error = result.get("error") or "; ".join(
+            str(item.get("error", "Unknown error")) for item in result.get("errors", [])
+        ) or "Close request failed"
+        return jsonify({"ok": False, "error": error, "symbol": sym, "pct": pct_percent, "binance": result}), 502
+
+    closed = result.get("closed") or []
+    if not closed:
+        return jsonify({"ok": False, "error": f"No open Binance position found for {sym}", "symbol": sym, "pct": pct_percent}), 404
+
+    return jsonify({
+        "ok": True,
+        "message": f"Close requested for {sym}: {pct_percent}%",
+        "symbol": sym,
+        "pct": pct_percent,
+        "binance": result,
+    })
 
 
 @app.route("/control/close_group", methods=["POST"])
@@ -1647,6 +1747,23 @@ def _deep_merge_config(base, updates):
     return merged
 
 
+
+
+def _public_config(cfg):
+    """Return config data safe for dashboard responses (no secrets/tokens/chat IDs)."""
+    sensitive_parts = ('secret', 'token', 'api_key', 'apikey', 'chat_id', 'chatid', 'password', 'private_key')
+    if isinstance(cfg, dict):
+        public = {}
+        for key, val in cfg.items():
+            key_l = str(key).lower()
+            if any(part in key_l for part in sensitive_parts):
+                continue
+            public[key] = _public_config(val)
+        return public
+    if isinstance(cfg, list):
+        return [_public_config(x) for x in cfg]
+    return cfg
+
 def _load_config_safe():
     """Read config_override.json with trailing-comma recovery."""
     return _read_json(CONFIG_FILE, {})
@@ -1687,7 +1804,7 @@ def config_endpoint():
     if request.method == "GET":
         try:
             cfg = _load_config_safe()
-            return jsonify({"ok": True, "config": cfg})
+            return jsonify({"ok": True, "config": _public_config(cfg)})
         except Exception as e:
             return jsonify({"ok": False, "error": str(e), "config": {}}), 500
 
@@ -1700,7 +1817,7 @@ def config_endpoint():
             "path": str(CONFIG_FILE.absolute()),
             "backup": backup,
             "preserved_keys": preserved,
-            "config": merged,
+            "config": _public_config(merged),
         })
     except Exception as e:
         return jsonify({"ok": False, "error": str(e)}), 500
@@ -1718,7 +1835,7 @@ def write_config():
             "path": str(CONFIG_FILE.absolute()),
             "backup": backup,
             "preserved_keys": preserved,
-            "config": merged,
+            "config": _public_config(merged),
         })
     except Exception as e:
         return jsonify({"ok": False, "error": str(e)}), 500
@@ -2039,28 +2156,24 @@ def status():
     cfg = _parse_cfg()
     runtime = _read_runtime_status()
     data["cfg"] = cfg
-    
-    # Public Telegram status for Web Terminal badge.
-    # Do NOT expose telegram_token or telegram_chat_id.
-    data["cfg"]["telegram_enabled"] = bool(cfg_file.get("telegram_enabled", False)) if isinstance(cfg_file, dict) else False
-    data["telegram_enabled"] = data["cfg"]["telegram_enabled"]
-    
     data["runtime"] = runtime
     data["bot_status"] = runtime.get("bot_status", "STOPPED")
     try:
-        bot_pid = _current_bot_pid()
-        data["bot_pid"] = bot_pid
-        data["bot_pid_running"] = _pid_running(bot_pid) if bot_pid else False
-        data["engine_pids"] = _find_engine_pids()
-        # Prefer actual process truth for Web Terminal START/STOP state.
-        if data["bot_pid_running"]:
+        truth = _bot_process_truth()
+        runtime_status = str(runtime.get("bot_status", "STOPPED")).upper()
+        runtime_running = runtime_status == "RUNNING"
+        live_running = bool(runtime_running or truth.get("bot_running") or truth.get("bot_pid_running"))
+        data.update(truth)
+        data["bot_running"] = live_running
+        data["engine_running"] = live_running
+        # RUNNING from runtime status or a live PID always wins; a stale/missing
+        # PID file or old STOPPED value must not override a live RUNNING state.
+        if live_running:
             data["bot_status"] = "RUNNING"
-            data["bot_running"] = True
-            data["engine_running"] = True
-        elif str(data.get("bot_status","")).upper() not in ("SAFE_STOP", "CONFIG_ERROR"):
+        elif runtime_status in ("SAFE_STOP", "CONFIG_ERROR", "ERROR"):
+            data["bot_status"] = runtime_status
+        else:
             data["bot_status"] = "STOPPED"
-            data["bot_running"] = False
-            data["engine_running"] = False
     except Exception as e:
         data["bot_process_error"] = str(e)
     data["config_error"] = runtime.get("config_error")
@@ -2192,9 +2305,9 @@ def journal():
         })
     return jsonify({"ok": True, "count": len(out), "trades": out})
 
-@app.route("/analytics")
-def analytics():
-    return jsonify({
+def _analytics_payload():
+    """Read-only dashboard analytics assembled from already parsed status state."""
+    return {
         "symbol_stats": state.get("symbol_stats", {}),
         "risk_alerts": state.get("risk_alerts", []),
         "equity_current": state.get("equity_current", 0),
@@ -2204,7 +2317,20 @@ def analytics():
         "equity_drawdown_pct": state.get("equity_drawdown_pct", 0),
         "bot_age_sec": state.get("bot_age_sec"),
         "bot_stale": state.get("bot_stale", True),
-    })
+        "trades": state.get("trades", []),
+        "scans": state.get("scans", {}),
+        "scan_log": state.get("scan_log", []),
+    }
+
+
+@app.route("/analytics")
+def analytics():
+    return jsonify(_analytics_payload())
+
+
+@app.route("/analytics/full")
+def analytics_full():
+    return jsonify(_analytics_payload())
 
 
 

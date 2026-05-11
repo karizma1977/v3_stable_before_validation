@@ -1,5 +1,4 @@
-('C:\\Users\\Sasa '
- 'Gavrilovic\\Desktop\\Trading_bot_v3\\APEX_v3_CLEANED_FULL_FIX25_TELEGRAM_STATUS\\build\\APEX_v3\\PYZ-00.pyz',
+('C:\\Users\\Sasa Gavrilovic\\APEX_GITHUB_TEST\\build\\APEX_v3\\PYZ-00.pyz',
  [('__future__',
    'C:\\Users\\Sasa '
    'Gavrilovic\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\__future__.py',

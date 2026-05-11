@@ -1,7 +1,8 @@
 {
   "symbols": [
     "4USDT",
-    "RAVEUSDT"
+    "RAVEUSDT",
+    "BTCUSDT"
   ],
   "testnet": true,
   "server_port": 5050,
@@ -22,7 +23,7 @@
   "rsi_momentum_max": 48,
   "market_mode": "auto",
   "market_bias_mode": "manual",
-  "market_bias_pct": 0,
+  "market_bias_pct": 30,
   "mixed_mode_enabled": true,
   "bull_no_shorts": false,
   "trading_hours_enabled": false,
@@ -60,11 +61,11 @@
   "bear_rsi_long": 25,
   "bear_size_factor": 0.5,
   "bear_max_pos_factor": 0.5,
-  "funding_filter_enabled": false,
+  "funding_filter_enabled": true,
   "funding_long_max": 0.0005,
   "funding_short_max": 0.0005,
   "funding_size_reduce": 0.5,
-  "vwap_filter_enabled": false,
+  "vwap_filter_enabled": true,
   "vwap_max_deviation": 0.015,
   "vwap_reduce_deviation": 0.008,
   "cooldown_candles": 3,
@@ -74,8 +75,8 @@
   "cooldown_signal": 2,
   "stale_candles": 6,
   "telegram_enabled": true,
-  "telegram_token": "8713238033:AAEPYAwTzs4PmOBkrfA-rNCgwPKHWLJqs80",
-  "telegram_chat_id": "6874768725",
+  "telegram_token": "",
+  "telegram_chat_id": "",
   "telegram_heartbeat_hrs": 1,
   "telegram_portfolio_heartbeat_hrs": 1,
   "telegram_on_open": true,
@@ -112,7 +113,7 @@
   "symbol_overrides": {},
   "manual_bias_influence_pct": 50,
   "bot_instance_name": "APEX",
-  "market_control_mode": "auto_manual",
+  "market_control_mode": "manual",
   "risk_profile": "normal",
   "soft_exit_threshold_pct": 0.0005
 }
